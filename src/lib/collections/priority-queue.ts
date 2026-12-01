@@ -1,67 +1,77 @@
-interface PriorityQueueNode<T> {
-  priority: number;
-  value: T;
-}
-
+/**
+ * A binary min-heap keyed by a numeric priority.
+ *
+ * Values and priorities are stored in parallel arrays, so enqueueing does not
+ * allocate a node object. Sifting moves a "hole" and writes the moving entry
+ * once at its final slot instead of swapping at every level.
+ */
 export class PriorityQueue<T> {
-  #heap: Array<PriorityQueueNode<T>> = [];
+  #values: Array<T> = [];
+  #priorities: Array<number> = [];
 
-  #parentIndex(index: number) {
-    return Math.floor((index - 1) / 2);
-  }
+  #siftUp(index: number, value: T, priority: number) {
+    const values = this.#values;
+    const priorities = this.#priorities;
 
-  #leftChildIndex(index: number) {
-    return 2 * index + 1;
-  }
-
-  #rightChildIndex(index: number) {
-    return 2 * index + 2;
-  }
-
-  #swap(i: number, j: number) {
-    const temp = this.#heap[i];
-    this.#heap[i] = this.#heap[j];
-    this.#heap[j] = temp;
-  }
-
-  #heapifyUp(index: number) {
-    while (
-      index > 0 &&
-      this.#heap[index].priority < this.#heap[this.#parentIndex(index)].priority
-    ) {
-      this.#swap(index, this.#parentIndex(index));
-      index = this.#parentIndex(index);
-    }
-  }
-
-  #heapifyDown(index: number) {
-    let smallest = index;
-    const left = this.#leftChildIndex(index);
-    const right = this.#rightChildIndex(index);
-
-    if (
-      left < this.#heap.length &&
-      this.#heap[left].priority < this.#heap[smallest].priority
-    ) {
-      smallest = left;
+    while (index > 0) {
+      const parent = (index - 1) >> 1;
+      if (!(priority < priorities[parent])) {
+        break;
+      }
+      values[index] = values[parent];
+      priorities[index] = priorities[parent];
+      index = parent;
     }
 
-    if (
-      right < this.#heap.length &&
-      this.#heap[right].priority < this.#heap[smallest].priority
-    ) {
-      smallest = right;
+    values[index] = value;
+    priorities[index] = priority;
+  }
+
+  #siftDown(index: number, value: T, priority: number) {
+    const values = this.#values;
+    const priorities = this.#priorities;
+    const length = values.length;
+
+    while (true) {
+      let child = 2 * index + 1;
+      if (child >= length) {
+        break;
+      }
+
+      const right = child + 1;
+      if (right < length && priorities[right] < priorities[child]) {
+        child = right;
+      }
+
+      if (!(priorities[child] < priority)) {
+        break;
+      }
+
+      values[index] = values[child];
+      priorities[index] = priorities[child];
+      index = child;
     }
 
-    if (smallest !== index) {
-      this.#swap(index, smallest);
-      this.#heapifyDown(smallest);
+    values[index] = value;
+    priorities[index] = priority;
+  }
+
+  /**
+   * Removes the root. The caller has already read it and checked the heap
+   * is non-empty.
+   */
+  #removeRoot() {
+    const lastValue = this.#values.pop()!;
+    const lastPriority = this.#priorities.pop()!;
+    if (this.#values.length > 0) {
+      this.#siftDown(0, lastValue, lastPriority);
     }
   }
 
   enqueue(value: T, priority: number) {
-    this.#heap.push({ value, priority });
-    this.#heapifyUp(this.#heap.length - 1);
+    this.#values.push(value);
+    this.#priorities.push(priority);
+    this.#siftUp(this.#values.length - 1, value, priority);
   }
 
   enqueueAll(items: Iterable<[T, number]>) {
@@ -70,55 +80,45 @@ export class PriorityQueue<T> {
     }
   }
 
-  dequeue() {
-    if (this.isEmpty()) {
+  dequeue(): T {
+    if (this.#values.length === 0) {
       throw new Error("PriorityQueue is empty");
     }
 
-    if (this.#heap.length === 1) {
-      return this.#heap.pop()!.value;
-    }
-
-    const root = this.#heap[0].value;
-    this.#heap[0] = this.#heap.pop()!;
-    this.#heapifyDown(0);
+    const root = this.#values[0];
+    this.#removeRoot();
     return root;
   }
 
   dequeueWithPriority(): [value: T, priority: number] {
-    if (this.isEmpty()) {
+    if (this.#values.length === 0) {
       throw new Error("PriorityQueue is empty");
     }
 
-    if (this.#heap.length === 1) {
-      const { value, priority } = this.#heap.pop()!;
-      return [value, priority];
-    }
-
-    const { value, priority } = this.#heap[0];
-    this.#heap[0] = this.#heap.pop()!;
-    this.#heapifyDown(0);
+    const value = this.#values[0];
+    const priority = this.#priorities[0];
+    this.#removeRoot();
     return [value, priority];
   }
 
-  peek() {
-    if (this.isEmpty()) {
+  peek(): T {
+    if (this.#values.length === 0) {
       throw new Error("PriorityQueue is empty");
     }
 
-    return this.#heap[0].value;
+    return this.#values[0];
   }
 
   isEmpty() {
-    return this.#heap.length === 0;
+    return this.#values.length === 0;
   }
 
   size() {
-    return this.#heap.length;
+    return this.#values.length;
   }
 
   *drain() {
-    while (!this.isEmpty()) {
+    while (this.#values.length > 0) {
       yield this.dequeue();
     }
   }

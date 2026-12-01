@@ -48,4 +48,32 @@ describe("PriorityQueue", () => {
       t.assert.equal(pq.size(), 3);
     });
   });
+
+  describe("heap ordering", () => {
+    it("should dequeue in comparator order through interleaved operations", (t) => {
+      const pq = new ComparePriorityQueue<{ cost: number }>(
+        (a, b) => a.cost - b.cost
+      );
+      const model: Array<number> = [];
+      let seed = 1;
+      const random = () => (seed = (seed * 48271) % 2147483647) % 1000;
+
+      for (let i = 0; i < 5000; i++) {
+        if (i % 3 !== 2 || model.length === 0) {
+          const cost = random();
+          pq.enqueue({ cost });
+          model.push(cost);
+        } else {
+          model.sort((a, b) => a - b);
+          t.assert.equal(pq.dequeue().cost, model.shift());
+        }
+        t.assert.equal(pq.size(), model.length);
+      }
+
+      model.sort((a, b) => a - b);
+      while (!pq.isEmpty()) {
+        t.assert.equal(pq.dequeue().cost, model.shift());
+      }
+    });
+  });
 });

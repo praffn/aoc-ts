@@ -110,4 +110,40 @@ describe("PriorityQueue", () => {
       t.assert.equal(pq.isEmpty(), true);
     });
   });
+
+  describe("heap ordering", () => {
+    it("should dequeue in priority order through interleaved operations", (t) => {
+      const pq = new PriorityQueue<number>();
+      const model: Array<number> = [];
+      let seed = 1;
+      const random = () => (seed = (seed * 48271) % 2147483647) % 1000;
+
+      for (let i = 0; i < 5000; i++) {
+        if (i % 3 !== 2 || model.length === 0) {
+          const priority = random() - 500;
+          pq.enqueue(priority, priority);
+          model.push(priority);
+        } else {
+          model.sort((a, b) => a - b);
+          const [value, priority] = pq.dequeueWithPriority();
+          t.assert.equal(priority, model.shift());
+          t.assert.equal(value, priority);
+        }
+        t.assert.equal(pq.size(), model.length);
+      }
+
+      model.sort((a, b) => a - b);
+      t.assert.deepEqual(Array.from(pq.drain()), model);
+    });
+
+    it("should support fractional and infinite priorities", (t) => {
+      const pq = new PriorityQueue<string>();
+      pq.enqueue("inf", Infinity);
+      pq.enqueue("half", 0.5);
+      pq.enqueue("neg", -Infinity);
+      pq.enqueue("quarter", 0.25);
+
+      t.assert.deepEqual(Array.from(pq.drain()), ["neg", "quarter", "half", "inf"]);
+    });
+  });
 });

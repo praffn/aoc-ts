@@ -1,5 +1,11 @@
 export type Comparator<T> = (a: T, b: T) => number;
 
+/**
+ * A binary min-heap ordered by a comparator.
+ *
+ * Sifting moves a "hole" and writes the moving element once at its final slot
+ * instead of swapping at every level.
+ */
 export class ComparePriorityQueue<T> {
   #heap: Array<T> = [];
   #compare: Comparator<T>;
@@ -8,62 +14,52 @@ export class ComparePriorityQueue<T> {
     this.#compare = compare;
   }
 
-  #parentIndex(index: number) {
-    return Math.floor((index - 1) / 2);
-  }
+  #siftUp(index: number, value: T) {
+    const heap = this.#heap;
+    const compare = this.#compare;
 
-  #leftChildIndex(index: number) {
-    return 2 * index + 1;
-  }
-
-  #rightChildIndex(index: number) {
-    return 2 * index + 2;
-  }
-
-  #swap(i: number, j: number) {
-    const temp = this.#heap[i];
-    this.#heap[i] = this.#heap[j];
-    this.#heap[j] = temp;
-  }
-
-  #heapifyUp(index: number) {
-    while (
-      index > 0 &&
-      this.#compare(this.#heap[index], this.#heap[this.#parentIndex(index)]) < 0
-    ) {
-      this.#swap(index, this.#parentIndex(index));
-      index = this.#parentIndex(index);
-    }
-  }
-
-  #heapifyDown(index: number) {
-    let smallest = index;
-    const left = this.#leftChildIndex(index);
-    const right = this.#rightChildIndex(index);
-
-    if (
-      left < this.#heap.length &&
-      this.#compare(this.#heap[left], this.#heap[smallest]) < 0
-    ) {
-      smallest = left;
+    while (index > 0) {
+      const parent = (index - 1) >> 1;
+      if (!(compare(value, heap[parent]) < 0)) {
+        break;
+      }
+      heap[index] = heap[parent];
+      index = parent;
     }
 
-    if (
-      right < this.#heap.length &&
-      this.#compare(this.#heap[right], this.#heap[smallest]) < 0
-    ) {
-      smallest = right;
+    heap[index] = value;
+  }
+
+  #siftDown(index: number, value: T) {
+    const heap = this.#heap;
+    const compare = this.#compare;
+    const length = heap.length;
+
+    while (true) {
+      let child = 2 * index + 1;
+      if (child >= length) {
+        break;
+      }
+
+      const right = child + 1;
+      if (right < length && compare(heap[right], heap[child]) < 0) {
+        child = right;
+      }
+
+      if (!(compare(heap[child], value) < 0)) {
+        break;
+      }
+
+      heap[index] = heap[child];
+      index = child;
     }
 
-    if (smallest !== index) {
-      this.#swap(index, smallest);
-      this.#heapifyDown(smallest);
-    }
+    heap[index] = value;
   }
 
   enqueue(value: T) {
     this.#heap.push(value);
-    this.#heapifyUp(this.#heap.length - 1);
+    this.#siftUp(this.#heap.length - 1, value);
   }
 
   enqueueAll(items: Iterable<T>) {
@@ -72,23 +68,21 @@ export class ComparePriorityQueue<T> {
     }
   }
 
-  dequeue() {
-    if (this.isEmpty()) {
+  dequeue(): T {
+    if (this.#heap.length === 0) {
       throw new Error("PriorityQueue is empty");
     }
 
-    if (this.#heap.length === 1) {
-      return this.#heap.pop()!;
-    }
-
     const root = this.#heap[0];
-    this.#heap[0] = this.#heap.pop()!;
-    this.#heapifyDown(0);
+    const last = this.#heap.pop()!;
+    if (this.#heap.length > 0) {
+      this.#siftDown(0, last);
+    }
     return root;
   }
 
-  peek() {
-    if (this.isEmpty()) {
+  peek(): T {
+    if (this.#heap.length === 0) {
       throw new Error("PriorityQueue is empty");
     }
 
