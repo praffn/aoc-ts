@@ -327,7 +327,7 @@ export class Array2D<T> {
       return true;
     }
 
-    if (this.#data.length !== other.#data.length) {
+    if (this.#width !== other.#width || this.#height !== other.#height) {
       return false;
     }
 

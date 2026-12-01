@@ -36,7 +36,8 @@ describe("UndirectedGraph", () => {
       graph.clear();
 
       t.assert.equal(graph.vertexCount, 0);
-      // t.assert.equal(graph
+      t.assert.equal(graph.edgeCount, 0);
+      t.assert.deepEqual(Array.from(graph.vertices()), []);
     });
   });
 

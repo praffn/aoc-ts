@@ -125,4 +125,38 @@ describe("Deque", () => {
       t.assert.deepEqual(values, [1, 2, 3]);
     });
   });
+
+  describe("growing and shrinking", () => {
+    it("should keep order through many interleaved operations", (t) => {
+      const deque = new Deque<number>();
+      const model: Array<number> = [];
+      let next = 0;
+
+      // Deterministic sequence that grows past several resizes, then drains
+      for (let round = 0; round < 2000; round++) {
+        const op = (round * 7919) % 5;
+        if (op === 0 || model.length === 0) {
+          deque.pushBack(next);
+          model.push(next++);
+        } else if (op === 1) {
+          deque.pushFront(next);
+          model.unshift(next++);
+        } else if (op === 2 && round < 1200) {
+          deque.pushBack(next);
+          model.push(next++);
+        } else if (op === 3) {
+          t.assert.equal(deque.popFront(), model.shift());
+        } else {
+          t.assert.equal(deque.popBack(), model.pop());
+        }
+        t.assert.equal(deque.size, model.length);
+      }
+
+      t.assert.deepEqual([...deque], model);
+      while (model.length > 0) {
+        t.assert.equal(deque.popFront(), model.shift());
+      }
+      t.assert.equal(deque.isEmpty(), true);
+    });
+  });
 });

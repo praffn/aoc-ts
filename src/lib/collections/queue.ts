@@ -46,6 +46,8 @@ export class Queue<T> {
     }
 
     const value = this.#buffer[this.#head];
+    // Release the reference so dequeued values can be garbage collected
+    this.#buffer[this.#head] = undefined!;
     this.#head = (this.#head + 1) % this.#capacity;
     this.#size--;
     return value;

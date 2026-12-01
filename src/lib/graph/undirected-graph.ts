@@ -16,6 +16,7 @@ export class UndirectedGraph<V> {
    */
   clear() {
     this.#adjacencyList.clear();
+    this.#vertexMap.clear();
   }
 
   /**

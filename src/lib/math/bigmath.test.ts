@@ -1,5 +1,5 @@
 import { describe, it } from "node:test";
-import { gcd, lcm, mod, modexp } from "./bigmath.ts";
+import { gcd, invmod, lcm, mod, modexp } from "./bigmath.ts";
 
 describe("lib/math/bigmath", () => {
   describe("mod", () => {
@@ -94,6 +94,18 @@ describe("lib/math/bigmath", () => {
           `expected modexp(${base}, ${exp}, ${mod}) to be ${expected}, got ${actual}`
         );
       }
+    });
+  });
+
+  describe("invmod", () => {
+    it("should return the modular inverse", (t) => {
+      t.assert.equal(invmod(3n, 11n), 4n);
+      t.assert.equal(invmod(10n, 17n), 12n);
+      t.assert.equal(invmod(-3n, 7n), 2n);
+    });
+
+    it("should return -1 when no inverse exists", (t) => {
+      t.assert.equal(invmod(4n, 8n), -1n);
     });
   });
 });

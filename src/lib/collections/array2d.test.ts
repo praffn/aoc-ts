@@ -936,4 +936,24 @@ describe("lib/collections/array2d", () => {
       t.assert.deepEqual(actual, expected);
     });
   });
+
+  describe("equals", () => {
+    it("should be true for identical dimensions and contents", (t) => {
+      const a = new Array2D(2, [1, 2, 3, 4, 5, 6]);
+      const b = new Array2D(2, [1, 2, 3, 4, 5, 6]);
+      t.assert.equal(a.equals(b), true);
+    });
+
+    it("should be false for different dimensions with the same flat data", (t) => {
+      const a = new Array2D(2, [1, 2, 3, 4, 5, 6]);
+      const b = new Array2D(3, [1, 2, 3, 4, 5, 6]);
+      t.assert.equal(a.equals(b), false);
+    });
+
+    it("should be false for differing contents", (t) => {
+      const a = new Array2D(2, [1, 2, 3, 4]);
+      const b = new Array2D(2, [1, 2, 3, 5]);
+      t.assert.equal(a.equals(b), false);
+    });
+  });
 });

@@ -76,10 +76,11 @@ export class DirectedGraph<V> {
       return false;
     }
     this.#vertexMap.delete(key);
-    for (const neighbors of this.neighbors(vertex)) {
+    // Work on keys directly: a self-loop's target vertex was just removed
+    for (const neighborKey of this.#adjacencyList.get(key)!.keys()) {
       this.#inDegrees.set(
-        this.key(neighbors),
-        (this.#inDegrees.get(this.key(neighbors)) ?? 0) - 1
+        neighborKey,
+        (this.#inDegrees.get(neighborKey) ?? 0) - 1
       );
     }
 
@@ -124,8 +125,12 @@ export class DirectedGraph<V> {
 
     this.addVertex(from);
     this.addVertex(to);
-    this.#adjacencyList.get(fromKey)!.set(toKey, weight);
-    this.#inDegrees.set(toKey, this.#inDegrees.get(toKey)! + 1);
+    const neighbors = this.#adjacencyList.get(fromKey)!;
+    if (!neighbors.has(toKey)) {
+      // Re-adding an existing edge only updates its weight
+      this.#inDegrees.set(toKey, this.#inDegrees.get(toKey)! + 1);
+    }
+    neighbors.set(toKey, weight);
   }
 
   *edges() {

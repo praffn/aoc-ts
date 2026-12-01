@@ -1,6 +1,8 @@
 /**
  * A double-ended queue (deque) implementation.
  */
+const MIN_SHRINK_CAPACITY = 32;
+
 export class Deque<T> {
   #capacity = 4;
   #size = 0;
@@ -17,6 +19,16 @@ export class Deque<T> {
     this.#capacity = newCapacity;
     this.#front = 0;
     this.#back = this.#size;
+  }
+
+  #maybeShrink() {
+    // Halve when a quarter full, but never below MIN_SHRINK_CAPACITY
+    if (
+      this.#capacity > MIN_SHRINK_CAPACITY &&
+      this.#size <= this.#capacity >> 2
+    ) {
+      this.#resize(this.#capacity >> 1);
+    }
   }
 
   /**
@@ -59,9 +71,7 @@ export class Deque<T> {
     this.#front = (this.#front + 1) % this.#capacity;
     this.#size--;
 
-    if (this.#size > 0 && this.#size <= this.#capacity >> 2) {
-      this.#resize(Math.max(this.#capacity >> 1, 32));
-    }
+    this.#maybeShrink();
 
     return value;
   }
@@ -92,9 +102,7 @@ export class Deque<T> {
     this.#data[this.#back] = undefined;
     this.#size--;
 
-    if (this.#size > 0 && this.#size <= this.#capacity >> 2) {
-      this.#resize(Math.max(this.#capacity >> 1, 32));
-    }
+    this.#maybeShrink();
 
     return value;
   }

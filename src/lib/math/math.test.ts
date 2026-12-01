@@ -1,5 +1,5 @@
 import { describe, it } from "node:test";
-import { digitConcat, divmod, gcd, lcm, mod, modexp } from "./math.ts";
+import { digitConcat, divmod, gcd, invmod, lcm, mod, modexp } from "./math.ts";
 
 describe("lib/math/math", () => {
   describe("mod", () => {
@@ -152,6 +152,42 @@ describe("lib/math/math", () => {
           )}`
         );
       }
+    });
+  });
+
+  describe("modexp with large moduli", () => {
+    it("stays exact when intermediate products exceed 2^53", (t) => {
+      const tests = [
+        [3, 200, 1_000_000_007],
+        [123_456_789, 1_000, 998_244_353],
+        [987_654_321, 777, 2 ** 40 + 15],
+      ] as const;
+
+      for (const [base, exp, m] of tests) {
+        const expected = Number(BigInt(base) ** BigInt(exp) % BigInt(m));
+        t.assert.equal(modexp(base, exp, m), expected);
+      }
+    });
+  });
+
+  describe("invmod", () => {
+    it("should return the modular inverse", (t) => {
+      const tests = [
+        [3, 11, 4],
+        [10, 17, 12],
+        [-3, 7, 2], // <- negative input
+        [1, 5, 1],
+      ] as const;
+
+      for (const [a, m, expected] of tests) {
+        t.assert.equal(invmod(a, m), expected);
+        t.assert.equal(mod(a * invmod(a, m), m), 1);
+      }
+    });
+
+    it("should return -1 when no inverse exists", (t) => {
+      t.assert.equal(invmod(4, 8), -1);
+      t.assert.equal(invmod(0, 7), -1);
     });
   });
 });

@@ -43,7 +43,9 @@ export function all<T>(it: Iterable<T>, predicate: Predicate<T>): boolean {
 }
 
 export function isMonotonic(ns: Iterable<number>): boolean {
-  return isStrictlyDecreasing(ns) || isStrictlyIncreasing(ns);
+  // Materialize so one-shot iterables (generators) can be checked twice
+  const values = Array.isArray(ns) ? ns : Array.from(ns);
+  return isStrictlyDecreasing(values) || isStrictlyIncreasing(values);
 }
 
 export function isNonDecreasing(ns: Iterable<number>): boolean {
@@ -346,15 +348,35 @@ export function product<T>(
 export function* product<T>(
   ...iterables: Array<Iterable<T>>
 ): Generator<Array<T>> {
-  if (iterables.length === 0) {
-    return yield [];
+  // Materialize every input so one-shot iterables (generators) can be
+  // iterated more than once.
+  const pools = iterables.map((it) => (Array.isArray(it) ? it : Array.from(it)));
+  const n = pools.length;
+
+  if (pools.some((pool) => pool.length === 0)) {
+    if (n === 0) {
+      yield [];
+    }
+    return;
   }
 
-  const [first, ...rest] = iterables;
+  // Odometer: the rightmost index advances fastest
+  const indices = new Array<number>(n).fill(0);
+  while (true) {
+    const current = new Array<T>(n);
+    for (let i = 0; i < n; i++) {
+      current[i] = pools[i][indices[i]];
+    }
+    yield current;
 
-  for (const value of first) {
-    for (const subproduct of product(...rest)) {
-      yield [value, ...subproduct];
+    let i = n - 1;
+    while (i >= 0 && ++indices[i] === pools[i].length) {
+      indices[i] = 0;
+      i--;
+    }
+
+    if (i < 0) {
+      return;
     }
   }
 }

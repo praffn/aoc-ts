@@ -284,4 +284,37 @@ describe("DirectedGraph", () => {
       ]);
     });
   });
+
+  describe("duplicate edges", () => {
+    it("should update the weight without changing degrees", (t) => {
+      const graph = new DirectedGraph<string>();
+      graph.addEdge("A", "B", 1);
+      graph.addEdge("A", "B", 5);
+
+      t.assert.equal(graph.inDegree("B"), 1);
+      t.assert.equal(graph.edgeCount, 1);
+      t.assert.equal(graph.getEdgeWeight("A", "B"), 5);
+    });
+
+    it("should keep every vertex in the topological sort", (t) => {
+      const graph = new DirectedGraph<string>();
+      graph.addEdge("A", "B");
+      graph.addEdge("A", "B");
+      graph.addEdge("B", "C");
+
+      t.assert.deepEqual(Array.from(graph.topologicalSort()), ["A", "B", "C"]);
+    });
+  });
+
+  describe("self-loops", () => {
+    it("should remove a vertex with a self-loop when using a key function", (t) => {
+      const graph = new DirectedGraph<{ id: string }>((v) => v.id);
+      graph.addEdge({ id: "A" }, { id: "A" });
+      graph.addEdge({ id: "A" }, { id: "B" });
+
+      t.assert.equal(graph.removeVertex({ id: "A" }), true);
+      t.assert.equal(graph.hasVertex({ id: "A" }), false);
+      t.assert.equal(graph.inDegree({ id: "B" }), 0);
+    });
+  });
 });

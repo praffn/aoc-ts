@@ -8,6 +8,8 @@ import {
   divisors,
   enumerate,
   isMonotonic,
+  isNonDecreasing,
+  isNonIncreasing,
   isStrictlyDecreasing,
   isStrictlyIncreasing,
   max,
@@ -659,5 +661,60 @@ describe("lib > iter", () => {
 
       t.assert.deepEqual(Array.from(combine(a, b, c, d)), expected);
     });
+  });
+
+  function* gen<T>(...values: Array<T>): Generator<T> {
+    yield* values;
+  }
+
+  describe("product with one-shot iterables", () => {
+    test("generators yield the full product", (t) => {
+      const actual = Array.from(product(gen(1, 2), gen(3, 4)));
+      t.assert.deepEqual(actual, [
+        [1, 3],
+        [1, 4],
+        [2, 3],
+        [2, 4],
+      ]);
+    });
+
+    test("three inputs, rightmost varies fastest", (t) => {
+      const actual = Array.from(product([1, 2], gen("a"), gen(true, false)));
+      t.assert.deepEqual(actual, [
+        [1, "a", true],
+        [1, "a", false],
+        [2, "a", true],
+        [2, "a", false],
+      ]);
+    });
+
+    test("any empty input yields nothing", (t) => {
+      t.assert.deepEqual(Array.from(product([1, 2], [], [3])), []);
+    });
+
+    test("no inputs yields a single empty tuple", (t) => {
+      t.assert.deepEqual(Array.from(product()), [[]]);
+    });
+  });
+
+  describe("monotonicity with one-shot iterables", () => {
+    test("isMonotonic", (t) => {
+      t.assert.equal(isMonotonic(gen(1, 2, 3)), true);
+      t.assert.equal(isMonotonic(gen(3, 2, 1)), true);
+      t.assert.equal(isMonotonic(gen(1, 3, 2)), false);
+      t.assert.equal(isMonotonic(gen(3, 1, 2)), false);
+    });
+  });
+
+  test("isNonDecreasing", (t) => {
+    t.assert.equal(isNonDecreasing([1, 1, 2, 3]), true);
+    t.assert.equal(isNonDecreasing([1, 2, 1]), false);
+    t.assert.equal(isNonDecreasing([]), true);
+  });
+
+  test("isNonIncreasing", (t) => {
+    t.assert.equal(isNonIncreasing([3, 3, 2, 1]), true);
+    t.assert.equal(isNonIncreasing([3, 1, 2]), false);
+    t.assert.equal(isNonIncreasing([]), true);
   });
 });

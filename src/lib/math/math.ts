@@ -1,3 +1,5 @@
+import { modexp as bigModexp } from "./bigmath.ts";
+
 export function mod(a: number, b: number): number {
   return ((a % b) + b) % b;
 }
@@ -33,8 +35,17 @@ export function invmod(a: number, m: number): number {
   return -1;
 }
 
+// Largest modulus where (mod - 1) ** 2 still fits in a float64 exactly
+const MAX_SAFE_MULMOD = Math.floor(Math.sqrt(Number.MAX_SAFE_INTEGER));
+
 export function modexp(base: number, exp: number, mod: number): number {
   if (mod === 1) return 0;
+  if (mod > MAX_SAFE_MULMOD) {
+    // Intermediate products would exceed 2^53 and lose precision
+    return Number(
+      bigModexp(BigInt(base), BigInt(exp), BigInt(mod))
+    );
+  }
   let result = 1;
   base = ((base % mod) + mod) % mod;
   while (exp > 0) {
