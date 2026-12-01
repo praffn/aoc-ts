@@ -1,36 +1,29 @@
+import { PriorityQueue } from "../../lib/collections/priority-queue";
+import { counter, numericProduct } from "../../lib/iter";
 import { createSolverWithNumberArray } from "../../solution";
 
-function findMostAndLeastCommon(
-  numbers: Array<number>,
-  n: number,
-): [Array<number>, Array<number>] {
-  const counts = new Map<number, number>();
-  for (const number of numbers) {
-    counts.set(number, (counts.get(number) ?? 0) + 1);
+export default createSolverWithNumberArray(async (input) => {
+  const counts = counter(input);
+  const top = new PriorityQueue<number>();
+  const bottom = new PriorityQueue<number>();
+
+  for (const [value, count] of counts) {
+    top.enqueue(value, count);
+    if (top.size() > 3) {
+      top.dequeue();
+    }
+
+    bottom.enqueue(value, -count);
+    if (bottom.size() > 3) {
+      bottom.dequeue();
+    }
   }
 
-  const entries = counts.entries().toArray();
-  const sorted = entries.sort(([, ac], [, bc]) => {
-    return bc - ac;
-  });
-
-  const mostCommon = sorted.slice(0, n).map(([n]) => n);
-  const leastCommon = sorted.slice(-n).map(([n]) => n);
-
-  return [mostCommon, leastCommon];
-}
-
-function product(numbers: Array<number>): number {
-  return numbers.reduce((a, b) => a * b, 1);
-}
-
-function solveFirst(ids: Array<number>) {}
-
-export default createSolverWithNumberArray(async (input) => {
-  const [mostCommon, leastCommon] = findMostAndLeastCommon(input, 3);
+  const t = [...top.drain()].reverse();
+  const b = [...bottom.drain()].reverse();
 
   return {
-    first: product(mostCommon),
-    second: product(leastCommon),
+    first: numericProduct(t),
+    second: numericProduct(b),
   };
 });

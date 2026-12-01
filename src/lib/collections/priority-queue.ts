@@ -116,4 +116,10 @@ export class PriorityQueue<T> {
   size() {
     return this.#heap.length;
   }
+
+  *drain() {
+    while (!this.isEmpty()) {
+      yield this.dequeue();
+    }
+  }
 }

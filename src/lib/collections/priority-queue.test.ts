@@ -95,4 +95,19 @@ describe("PriorityQueue", () => {
       t.assert.equal(pq.size(), 3);
     });
   });
+
+  describe("drain", () => {
+    it("should dequeue until empty", (t) => {
+      const pq = new PriorityQueue<string>();
+
+      pq.enqueue("foo", 2);
+      pq.enqueue("bar", -2);
+      pq.enqueue("baz", 0);
+
+      const drained = [...pq.drain()];
+
+      t.assert.deepEqual(drained, ["bar", "baz", "foo"]);
+      t.assert.equal(pq.isEmpty(), true);
+    });
+  });
 });
