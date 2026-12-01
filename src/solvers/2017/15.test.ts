@@ -1,6 +1,6 @@
 import test from "node:test";
-import { createLineReaderFromString } from "../../line-reader";
-import solver from "./15";
+import { createLineReaderFromString } from "../../line-reader.ts";
+import solver from "./15.ts";
 
 test("2017.15", async (t) => {
   t.skip("this test is disabled because it takes too long to run");

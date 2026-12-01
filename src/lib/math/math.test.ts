@@ -1,5 +1,5 @@
 import { describe, it } from "node:test";
-import { digitConcat, divmod, gcd, lcm, mod, modexp } from "./math";
+import { digitConcat, divmod, gcd, lcm, mod, modexp } from "./math.ts";
 
 describe("lib/math/math", () => {
   describe("mod", () => {

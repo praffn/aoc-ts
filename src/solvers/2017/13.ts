@@ -1,4 +1,4 @@
-import { createSolver } from "../../solution";
+import { createSolver } from "../../solution.ts";
 
 function scanner(height: number, t: number) {
   const offset = t % ((height - 1) * 2);

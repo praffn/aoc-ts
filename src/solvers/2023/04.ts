@@ -1,5 +1,5 @@
-import { range, sum } from "../../lib/iter";
-import { createSolverWithLineArray } from "../../solution";
+import { range, sum } from "../../lib/iter.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 type Card = {
   winningNumbers: Array<number>;

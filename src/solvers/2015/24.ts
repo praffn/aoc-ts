@@ -1,5 +1,5 @@
-import { combinations, min, numericProduct, range, sum } from "../../lib/iter";
-import { createSolver } from "../../solution";
+import { combinations, min, numericProduct, range, sum } from "../../lib/iter.ts";
+import { createSolver } from "../../solution.ts";
 
 function findLowestQuantumEntanglement(
   weights: Array<number>,

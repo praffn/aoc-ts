@@ -1,8 +1,8 @@
-import { Array2D } from "../../lib/collections/array2d";
-import { PriorityQueue } from "../../lib/collections/priority-queue";
-import { StructuralSet } from "../../lib/collections/structural-set";
-import { equals, key, makeVec2, type Vec2 } from "../../lib/linalg/vec2";
-import { createSolverWithLineArray } from "../../solution";
+import { Array2D } from "../../lib/collections/array2d.ts";
+import { PriorityQueue } from "../../lib/collections/priority-queue.ts";
+import { StructuralSet } from "../../lib/collections/structural-set.ts";
+import { equals, key, makeVec2, type Vec2 } from "../../lib/linalg/vec2.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 /**
  * Finds the lowest risk score path from the top-left corner to the bottom-right

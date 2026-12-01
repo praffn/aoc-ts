@@ -1,4 +1,4 @@
-import { createSolverWithLineArray } from "../../solution";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 /**
  * Returns the largest number we can form by picking k digits from the line.

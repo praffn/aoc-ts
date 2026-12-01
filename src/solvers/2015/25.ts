@@ -1,4 +1,4 @@
-import { createSolverWithString } from "../../solution";
+import { createSolverWithString } from "../../solution.ts";
 
 function modularExponentiation(
   base: number,

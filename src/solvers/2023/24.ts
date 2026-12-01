@@ -1,7 +1,7 @@
-import { combinations } from "../../lib/iter";
-import { makeVec3, type Vec3 } from "../../lib/linalg/vec3";
-import { Range } from "../../lib/range";
-import { createSolverWithLineArray } from "../../solution";
+import { combinations } from "../../lib/iter.ts";
+import { makeVec3, type Vec3 } from "../../lib/linalg/vec3.ts";
+import { Range } from "../../lib/range.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 // Thanks to @tckmn (https://www.reddit.com/r/adventofcode/comments/18q40he/2023_day_24_part_2_a_straightforward_nonsolver/)
 // -- I still think solving it this way is magic...

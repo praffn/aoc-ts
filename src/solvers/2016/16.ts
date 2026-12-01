@@ -1,4 +1,4 @@
-import { createSolverWithString } from "../../solution";
+import { createSolverWithString } from "../../solution.ts";
 
 function solve(input: string, targetLength: number) {
   const buffer = input.split("").map((c) => c === "1");

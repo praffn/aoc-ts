@@ -1,5 +1,5 @@
-import { add, makeVec2, type Vec2 } from "../../lib/linalg/vec2";
-import { createSolverWithLineArray } from "../../solution";
+import { add, makeVec2, type Vec2 } from "../../lib/linalg/vec2.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 function solveDiophantineEquation(
   a: Vec2,

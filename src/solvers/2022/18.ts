@@ -1,7 +1,7 @@
-import { Queue } from "../../lib/collections/queue";
-import { StructuralSet } from "../../lib/collections/structural-set";
-import { add, key, leq, makeVec3, type Vec3 } from "../../lib/linalg/vec3";
-import { createSolverWithLineArray } from "../../solution";
+import { Queue } from "../../lib/collections/queue.ts";
+import { StructuralSet } from "../../lib/collections/structural-set.ts";
+import { add, key, leq, makeVec3, type Vec3 } from "../../lib/linalg/vec3.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 type Droplet = {
   // unit cubes comprising the droplet

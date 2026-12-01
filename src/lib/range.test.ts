@@ -1,5 +1,5 @@
 import { describe, it } from "node:test";
-import { Range } from "./range";
+import { Range } from "./range.ts";
 
 describe("range", () => {
   describe("contains", () => {

@@ -1,6 +1,6 @@
-import { Grid2D } from "../../lib/grid/grid2d";
-import { count, sum } from "../../lib/iter";
-import { createSolverWithLineArray } from "../../solution";
+import { Grid2D } from "../../lib/grid/grid2d.ts";
+import { count, sum } from "../../lib/iter.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 /**
  * Returns an array of how many rolls were removed in each iteration.

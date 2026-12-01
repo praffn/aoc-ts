@@ -1,4 +1,4 @@
-import { StructuralSet } from "../../lib/collections/structural-set";
+import { StructuralSet } from "../../lib/collections/structural-set.ts";
 import {
   add,
   directions,
@@ -6,8 +6,8 @@ import {
   makeVec2,
   mod,
   type Vec2,
-} from "../../lib/linalg/vec2";
-import { createSolverWithLineArray } from "../../solution";
+} from "../../lib/linalg/vec2.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 type Seafloor = {
   dimensions: Vec2;

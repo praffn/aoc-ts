@@ -1,5 +1,5 @@
-import { slidingWindow, sum } from "../../lib/iter";
-import { createSolverWithNumberArray } from "../../solution";
+import { slidingWindow, sum } from "../../lib/iter.ts";
+import { createSolverWithNumberArray } from "../../solution.ts";
 
 function countIncreases(input: Array<number>, windowSize: number): number {
   let lastMeasurement = Infinity;

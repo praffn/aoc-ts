@@ -1,5 +1,5 @@
-import { lcm } from "../../lib/math/math";
-import { createSolverWithLineArray } from "../../solution";
+import { lcm } from "../../lib/math/math.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 type LeftRightMap = Map<string, { left: string; right: string }>;
 type Instructions = Array<"L" | "R">;

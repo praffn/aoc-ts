@@ -1,4 +1,4 @@
-import { createSolver } from "../../solution";
+import { createSolver } from "../../solution.ts";
 
 interface Ingredient {
   name: string;

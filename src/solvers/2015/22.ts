@@ -1,5 +1,5 @@
-import { min } from "../../lib/iter";
-import { createSolverWithLineArray } from "../../solution";
+import { min } from "../../lib/iter.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 interface Spell {
   readonly name: string;

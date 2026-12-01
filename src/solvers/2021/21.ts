@@ -1,4 +1,4 @@
-import { createSolverWithLineArray } from "../../solution";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 /**
  * Recursively plays a practice game with a deterministic die, returning the

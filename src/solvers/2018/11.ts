@@ -1,4 +1,4 @@
-import { createSolverWithNumber } from "../../solution";
+import { createSolverWithNumber } from "../../solution.ts";
 
 type AreaTable = Array<Array<number>>;
 

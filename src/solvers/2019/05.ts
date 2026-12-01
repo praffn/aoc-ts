@@ -1,5 +1,5 @@
-import { createSolverWithString } from "../../solution";
-import { IntcodeCPU } from "./intcode";
+import { createSolverWithString } from "../../solution.ts";
+import { IntcodeCPU } from "./intcode.ts";
 
 export default createSolverWithString(async (input) => {
   const firstCPU = new IntcodeCPU(input);

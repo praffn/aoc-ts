@@ -1,6 +1,6 @@
 import test from "node:test";
-import { createLineReaderFromString } from "../../line-reader";
-import solver from "./03";
+import { createLineReaderFromString } from "../../line-reader.ts";
+import solver from "./03.ts";
 
 const inputs = [
   [">", 2, 2],

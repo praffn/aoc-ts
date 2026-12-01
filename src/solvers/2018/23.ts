@@ -1,5 +1,5 @@
-import { ComparePriorityQueue } from "../../lib/collections/compare-priority-queue";
-import { count } from "../../lib/iter";
+import { ComparePriorityQueue } from "../../lib/collections/compare-priority-queue.ts";
+import { count } from "../../lib/iter.ts";
 import {
   abs,
   add,
@@ -8,8 +8,8 @@ import {
   scale,
   sub,
   type Vec3,
-} from "../../lib/linalg/vec3";
-import { createSolverWithLineArray } from "../../solution";
+} from "../../lib/linalg/vec3.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 type Nanobot = {
   position: Vec3;

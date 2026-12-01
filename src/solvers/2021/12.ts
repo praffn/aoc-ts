@@ -1,5 +1,5 @@
-import { UndirectedGraph } from "../../lib/graph/undirected-graph";
-import { createSolver } from "../../solution";
+import { UndirectedGraph } from "../../lib/graph/undirected-graph.ts";
+import { createSolver } from "../../solution.ts";
 
 /**
  * Returns the number of paths from "start" to "end" in the graph.

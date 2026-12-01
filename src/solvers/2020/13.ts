@@ -1,7 +1,7 @@
-import { enumerate } from "../../lib/iter";
-import { invmod, mod as bigMod } from "../../lib/math/bigmath";
-import { mod } from "../../lib/math/math";
-import { createSolverWithLineArray } from "../../solution";
+import { enumerate } from "../../lib/iter.ts";
+import { invmod, mod as bigMod } from "../../lib/math/bigmath.ts";
+import { mod } from "../../lib/math/math.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 function minBy<T>(
   iterable: Iterable<T>,

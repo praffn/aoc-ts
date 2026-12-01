@@ -1,4 +1,4 @@
-import { createSolverWithNumber } from "../../solution";
+import { createSolverWithNumber } from "../../solution.ts";
 
 export default createSolverWithNumber(async (stepSize) => {
   const lock = [0];

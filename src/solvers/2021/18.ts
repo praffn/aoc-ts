@@ -1,5 +1,5 @@
-import { max, permutations } from "../../lib/iter";
-import { createSolverWithLineArray } from "../../solution";
+import { max, permutations } from "../../lib/iter.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 // Thanks to `1vader` for huge inspiration
 // https://www.reddit.com/r/adventofcode/comments/rizw2c/comment/hp0o32g

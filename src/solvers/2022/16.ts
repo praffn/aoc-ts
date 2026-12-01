@@ -1,5 +1,5 @@
-import { enumerate } from "../../lib/iter";
-import { createSolverWithLineArray } from "../../solution";
+import { enumerate } from "../../lib/iter.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 type Network = {
   // adjacency list maps a valve to a set of valves it can reach

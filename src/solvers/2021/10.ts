@@ -1,4 +1,4 @@
-import { createSolverWithLineArray } from "../../solution";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 // Just some helper stuff
 // Maps open brackets to their corresponding closing brackets

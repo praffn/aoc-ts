@@ -1,8 +1,8 @@
-import { Queue } from "../../lib/collections/queue";
-import { StructuralSet } from "../../lib/collections/structural-set";
-import { add, directions, key, zero, type Vec2 } from "../../lib/linalg/vec2";
-import { createSolverWithString } from "../../solution";
-import { IntcodeCPU } from "./intcode";
+import { Queue } from "../../lib/collections/queue.ts";
+import { StructuralSet } from "../../lib/collections/structural-set.ts";
+import { add, directions, key, zero, type Vec2 } from "../../lib/linalg/vec2.ts";
+import { createSolverWithString } from "../../solution.ts";
+import { IntcodeCPU } from "./intcode.ts";
 
 const WALL = 0;
 const OXYGEN = 2;

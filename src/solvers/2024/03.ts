@@ -1,4 +1,4 @@
-import { createSolver } from "../../solution";
+import { createSolver } from "../../solution.ts";
 
 const reg = /(mul\((\d+),(\d+)\))|(don't\(\))|(do\(\))/g;
 

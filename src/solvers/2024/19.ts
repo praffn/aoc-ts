@@ -1,4 +1,4 @@
-import { createSolverWithLineArray } from "../../solution";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 // This is a backtracking problem.
 // We have an array of possible towels, a design, and a partial design.

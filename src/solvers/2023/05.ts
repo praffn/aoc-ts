@@ -1,5 +1,5 @@
-import { chunk, minBy, range } from "../../lib/iter";
-import { createSolverWithString } from "../../solution";
+import { chunk, minBy, range } from "../../lib/iter.ts";
+import { createSolverWithString } from "../../solution.ts";
 
 class Range {
   readonly sourceStart: number;

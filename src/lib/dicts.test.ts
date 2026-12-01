@@ -1,5 +1,5 @@
 import { describe, it } from "node:test";
-import { getOr, getOrRun } from "./dicts";
+import { getOr, getOrRun } from "./dicts.ts";
 
 describe("dicts", () => {
   describe("getOr", () => {

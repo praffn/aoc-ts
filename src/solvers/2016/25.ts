@@ -1,5 +1,5 @@
-import { createSolverWithLineArray } from "../../solution";
-import { AssemBunnyCPU } from "./assembunny";
+import { createSolverWithLineArray } from "../../solution.ts";
+import { AssemBunnyCPU } from "./assembunny.ts";
 
 const MAX_RUN = 10;
 function solve(cpu: AssemBunnyCPU) {

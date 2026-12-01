@@ -1,6 +1,6 @@
-import { Grid2D } from "../../lib/grid/grid2d";
-import { chunk, counter } from "../../lib/iter";
-import { createSolverWithString } from "../../solution";
+import { Grid2D } from "../../lib/grid/grid2d.ts";
+import { chunk, counter } from "../../lib/iter.ts";
+import { createSolverWithString } from "../../solution.ts";
 
 const WIDTH = 25;
 const HEIGHT = 6;

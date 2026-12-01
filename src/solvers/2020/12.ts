@@ -6,8 +6,8 @@ import {
   scale,
   zero,
   type Vec2,
-} from "../../lib/linalg/vec2";
-import { createSolverWithLineArray } from "../../solution";
+} from "../../lib/linalg/vec2.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 function turn(direction: Vec2, angle: number): Vec2 {
   const normalizedAngle = ((angle % 360) + 360) % 360;

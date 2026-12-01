@@ -1,6 +1,6 @@
-import { bitSet } from "../../lib/bits";
-import { range } from "../../lib/iter";
-import { createSolverWithLineArray } from "../../solution";
+import { bitSet } from "../../lib/bits.ts";
+import { range } from "../../lib/iter.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 function findGammaAndEpsilonRating(input: Array<string>): [number, number] {
   const bitLength = input[0].length;

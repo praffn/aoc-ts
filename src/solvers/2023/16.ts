@@ -1,7 +1,7 @@
-import { Array2D } from "../../lib/collections/array2d";
-import { StructuralMap } from "../../lib/collections/structural-map";
-import { StructuralSet } from "../../lib/collections/structural-set";
-import { range } from "../../lib/iter";
+import { Array2D } from "../../lib/collections/array2d.ts";
+import { StructuralMap } from "../../lib/collections/structural-map.ts";
+import { StructuralSet } from "../../lib/collections/structural-set.ts";
+import { range } from "../../lib/iter.ts";
 import {
   add,
   directions,
@@ -9,8 +9,8 @@ import {
   makeVec2,
   zero,
   type Vec2,
-} from "../../lib/linalg/vec2";
-import { createSolverWithLineArray } from "../../solution";
+} from "../../lib/linalg/vec2.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 type PositionDirection = { position: Vec2; direction: Vec2 };
 function keyPositionDirection({

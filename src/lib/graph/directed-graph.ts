@@ -1,4 +1,4 @@
-import { Queue } from "../collections/queue";
+import { Queue } from "../collections/queue.ts";
 
 type KeyFn<T> = (v: T) => string;
 

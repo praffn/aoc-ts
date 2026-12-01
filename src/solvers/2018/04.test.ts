@@ -1,6 +1,6 @@
 import test from "node:test";
-import { createLineReaderFromString } from "../../line-reader";
-import solver from "./04";
+import { createLineReaderFromString } from "../../line-reader.ts";
+import solver from "./04.ts";
 
 test("2018.04", async (t) => {
   const input = `[1518-11-01 00:00] Guard #10 begins shift

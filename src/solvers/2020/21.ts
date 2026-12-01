@@ -1,6 +1,6 @@
-import { mapIncrement } from "../../lib/dicts";
-import { sum } from "../../lib/iter";
-import { createSolver } from "../../solution";
+import { mapIncrement } from "../../lib/dicts.ts";
+import { sum } from "../../lib/iter.ts";
+import { createSolver } from "../../solution.ts";
 
 /**
  * Returns true if all sets in the map have a size of 1.

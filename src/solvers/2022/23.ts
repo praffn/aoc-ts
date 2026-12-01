@@ -1,6 +1,6 @@
-import { StructuralMap } from "../../lib/collections/structural-map";
-import { StructuralSet } from "../../lib/collections/structural-set";
-import { minMax, range } from "../../lib/iter";
+import { StructuralMap } from "../../lib/collections/structural-map.ts";
+import { StructuralSet } from "../../lib/collections/structural-set.ts";
+import { minMax, range } from "../../lib/iter.ts";
 import {
   add,
   allDirections,
@@ -8,8 +8,8 @@ import {
   key,
   makeVec2,
   type Vec2,
-} from "../../lib/linalg/vec2";
-import { createSolverWithLineArray } from "../../solution";
+} from "../../lib/linalg/vec2.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 /**
  * Returns a set of positions of the elves.

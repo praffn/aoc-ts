@@ -1,6 +1,6 @@
-import { UndirectedGraph } from "../../lib/graph/undirected-graph";
-import { permute, slidingWindow } from "../../lib/iter";
-import { createSolver } from "../../solution";
+import { UndirectedGraph } from "../../lib/graph/undirected-graph.ts";
+import { permute, slidingWindow } from "../../lib/iter.ts";
+import { createSolver } from "../../solution.ts";
 
 function parseLine(line: string): {
   from: string;

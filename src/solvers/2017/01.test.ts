@@ -1,6 +1,6 @@
 import test from "node:test";
-import { createLineReaderFromString } from "../../line-reader";
-import solver from "./01";
+import { createLineReaderFromString } from "../../line-reader.ts";
+import solver from "./01.ts";
 
 test("2017.01", async (t) => {
   const input = `5255443714755555317777152441826784321918285999594221531636`;

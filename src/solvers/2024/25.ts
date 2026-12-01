@@ -1,4 +1,4 @@
-import { createSolverWithLineArray } from "../../solution";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 function parseSchematics(input: Array<string>) {
   return input.reduce(

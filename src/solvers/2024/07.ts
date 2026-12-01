@@ -1,5 +1,5 @@
-import { digitConcat } from "../../lib/math/math";
-import { createSolver } from "../../solution";
+import { digitConcat } from "../../lib/math/math.ts";
+import { createSolver } from "../../solution.ts";
 
 function canBeSolved(
   numbers: ReadonlyArray<number>,

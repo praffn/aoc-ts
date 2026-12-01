@@ -1,5 +1,5 @@
-import { range } from "../../lib/iter";
-import { createSolverWithNumberArray } from "../../solution";
+import { range } from "../../lib/iter.ts";
+import { createSolverWithNumberArray } from "../../solution.ts";
 
 function solve(numbers: Array<number>, repeats: number) {
   // we're gonna shift around indices instead of the numbers

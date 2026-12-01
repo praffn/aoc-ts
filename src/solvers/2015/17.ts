@@ -1,5 +1,5 @@
-import { combinations } from "../../lib/iter";
-import { createSolver } from "../../solution";
+import { combinations } from "../../lib/iter.ts";
+import { createSolver } from "../../solution.ts";
 
 function countCombinations(containers: Array<number>, target: number) {
   const dp = new Array(target + 1).fill(0);

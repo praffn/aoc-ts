@@ -1,6 +1,6 @@
 import test from "node:test";
-import { createLineReaderFromString } from "../../line-reader";
-import solver from "./07";
+import { createLineReaderFromString } from "../../line-reader.ts";
+import solver from "./07.ts";
 
 test("2018.07", async (t) => {
   const input = `Step A must be finished before step N can begin.

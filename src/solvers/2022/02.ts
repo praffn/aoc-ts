@@ -1,5 +1,5 @@
-import { sum } from "../../lib/iter";
-import { createSolverWithLineArray } from "../../solution";
+import { sum } from "../../lib/iter.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 type Type =
   | 1 // rock

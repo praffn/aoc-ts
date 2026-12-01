@@ -1,6 +1,6 @@
-import { PriorityQueue } from "../../lib/collections/priority-queue";
-import { directions } from "../../lib/linalg/vec2";
-import { createSolverWithLineArray } from "../../solution";
+import { PriorityQueue } from "../../lib/collections/priority-queue.ts";
+import { directions } from "../../lib/linalg/vec2.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 /**
  * Returns a function that given an x and y coordinate, returns the risk level

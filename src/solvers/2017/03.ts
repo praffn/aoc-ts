@@ -1,5 +1,5 @@
-import { cartesianRange, range } from "../../lib/iter";
-import { createSolverWithString } from "../../solution";
+import { cartesianRange, range } from "../../lib/iter.ts";
+import { createSolverWithString } from "../../solution.ts";
 
 function solveFirst(n: number) {
   const oddSquare = Math.ceil(Math.sqrt(n));

@@ -1,7 +1,7 @@
-import { Grid2D } from "../../lib/grid/grid2d";
-import { count } from "../../lib/iter";
-import { createSolverWithString } from "../../solution";
-import { knothash } from "./knothash";
+import { Grid2D } from "../../lib/grid/grid2d.ts";
+import { count } from "../../lib/iter.ts";
+import { createSolverWithString } from "../../solution.ts";
+import { knothash } from "./knothash.ts";
 
 export default createSolverWithString(async (input) => {
   const grid = new Grid2D(128, 128, false);

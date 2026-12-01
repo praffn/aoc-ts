@@ -1,7 +1,7 @@
-import { Deque } from "../../lib/collections/deque";
-import { StructuralMap } from "../../lib/collections/structural-map";
-import { StructuralSet } from "../../lib/collections/structural-set";
-import { count } from "../../lib/iter";
+import { Deque } from "../../lib/collections/deque.ts";
+import { StructuralMap } from "../../lib/collections/structural-map.ts";
+import { StructuralSet } from "../../lib/collections/structural-set.ts";
+import { count } from "../../lib/iter.ts";
 import {
   add,
   cardinalDirections,
@@ -10,8 +10,8 @@ import {
   mod,
   zero,
   type Vec2,
-} from "../../lib/linalg/vec2";
-import { createSolverWithLineArray } from "../../solution";
+} from "../../lib/linalg/vec2.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 type Garden = {
   rocks: StructuralSet<Vec2>;

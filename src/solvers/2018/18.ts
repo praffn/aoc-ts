@@ -1,6 +1,6 @@
-import { Grid2D } from "../../lib/grid/grid2d";
-import { range } from "../../lib/iter";
-import { createSolverWithLineArray } from "../../solution";
+import { Grid2D } from "../../lib/grid/grid2d.ts";
+import { range } from "../../lib/iter.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 const OPEN = ".";
 const TREES = "|";

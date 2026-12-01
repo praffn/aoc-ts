@@ -1,6 +1,6 @@
-import { Array2D } from "../../lib/collections/array2d";
-import { combine } from "../../lib/iter";
-import { createSolverWithString } from "../../solution";
+import { Array2D } from "../../lib/collections/array2d.ts";
+import { combine } from "../../lib/iter.ts";
+import { createSolverWithString } from "../../solution.ts";
 
 type Board = Array2D<[number, boolean]>;
 type Numbers = Array<number>;

@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
-import { StructuralSet } from "./structural-set";
-import { key, makeVec2 } from "../linalg/vec2";
+import { StructuralSet } from "./structural-set.ts";
+import { key, makeVec2 } from "../linalg/vec2.ts";
 
 describe("StructuralSet", () => {
   describe("add", () => {

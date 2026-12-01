@@ -1,6 +1,6 @@
-import { mapDecrement, mapIncrement } from "../../lib/dicts";
-import { counter, minMax, range, slidingWindow } from "../../lib/iter";
-import { createSolverWithLineArray } from "../../solution";
+import { mapDecrement, mapIncrement } from "../../lib/dicts.ts";
+import { counter, minMax, range, slidingWindow } from "../../lib/iter.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 /**
  * Parse the input and returns a 3-tuple of:

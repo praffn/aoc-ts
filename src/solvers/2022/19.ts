@@ -1,6 +1,6 @@
-import { Queue } from "../../lib/collections/queue";
-import { numericProduct, sum } from "../../lib/iter";
-import { createSolverWithLineArray } from "../../solution";
+import { Queue } from "../../lib/collections/queue.ts";
+import { numericProduct, sum } from "../../lib/iter.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 // Thanks to NickyMeuleman for the inspiration
 // https://nickymeuleman.netlify.app/blog/aoc2022-day19/

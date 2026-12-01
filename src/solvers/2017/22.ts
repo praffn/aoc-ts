@@ -1,5 +1,5 @@
-import { add, makeVec2, type Vec2 } from "../../lib/linalg/vec2";
-import { createSolverWithLineArray } from "../../solution";
+import { add, makeVec2, type Vec2 } from "../../lib/linalg/vec2.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 function turnRight(dir: Vec2): Vec2 {
   return makeVec2(-dir.y, dir.x);

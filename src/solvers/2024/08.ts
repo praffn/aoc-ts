@@ -1,5 +1,5 @@
-import { combinations } from "../../lib/iter";
-import { createSolver, createSolverWithLineArray } from "../../solution";
+import { combinations } from "../../lib/iter.ts";
+import { createSolver, createSolverWithLineArray } from "../../solution.ts";
 
 interface Vec2 {
   x: number;

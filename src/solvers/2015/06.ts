@@ -1,4 +1,4 @@
-import { createSolver } from "../../solution";
+import { createSolver } from "../../solution.ts";
 
 const instructionRegex = /([^\d]*) (\d+),(\d+) through (\d+),(\d+)/;
 

@@ -1,6 +1,6 @@
-import { range } from "../../lib/iter";
-import { createSolverWithString } from "../../solution";
-import { IntcodeCPU } from "./intcode";
+import { range } from "../../lib/iter.ts";
+import { createSolverWithString } from "../../solution.ts";
+import { IntcodeCPU } from "./intcode.ts";
 
 function getReading(cpu: IntcodeCPU, x: number, y: number) {
   cpu.reset();

@@ -1,4 +1,4 @@
-import { createSolverWithLineArray } from "../../solution";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 function run(jumps: Array<number>, decrementGt3 = false) {
   let i = 0;

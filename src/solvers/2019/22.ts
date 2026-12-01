@@ -1,5 +1,5 @@
-import { modexp } from "../../lib/math/bigmath";
-import { createSolverWithLineArray } from "../../solution";
+import { modexp } from "../../lib/math/bigmath.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 type Step =
   | {

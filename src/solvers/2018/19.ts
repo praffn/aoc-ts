@@ -1,5 +1,5 @@
-import { createSolverWithLineArray } from "../../solution";
-import { run } from "./device";
+import { createSolverWithLineArray } from "../../solution.ts";
+import { run } from "./device.ts";
 
 export default createSolverWithLineArray(async (input) => {
   const first = run(input, [0, 0, 0, 0, 0, 0]);

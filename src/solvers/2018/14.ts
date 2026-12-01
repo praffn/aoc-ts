@@ -1,4 +1,4 @@
-import { createSolverWithString } from "../../solution";
+import { createSolverWithString } from "../../solution.ts";
 
 function getDigits(n: number): Array<number> {
   if (n === 0) {

@@ -1,6 +1,6 @@
-import { getOrSet } from "../../lib/dicts";
-import { count, range } from "../../lib/iter";
-import { createSolverWithLineArray } from "../../solution";
+import { getOrSet } from "../../lib/dicts.ts";
+import { count, range } from "../../lib/iter.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 type Claim = {
   id: number;

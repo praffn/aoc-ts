@@ -1,6 +1,6 @@
-import { Deque } from "../../lib/collections/deque";
-import { sum } from "../../lib/iter";
-import { createSolverWithLineArray } from "../../solution";
+import { Deque } from "../../lib/collections/deque.ts";
+import { sum } from "../../lib/iter.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 /**
  * Parses the input into two decks (player 1 and player 2) represented as

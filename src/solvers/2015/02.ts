@@ -1,4 +1,4 @@
-import { createSolver } from "../../solution";
+import { createSolver } from "../../solution.ts";
 
 function lowestPair(a: number, b: number, c: number): [number, number] {
   let min1 = Infinity;

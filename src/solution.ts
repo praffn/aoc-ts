@@ -1,5 +1,5 @@
 import { create } from "node:domain";
-import type { LineReader } from "./line-reader";
+import type { LineReader } from "./line-reader.ts";
 import chalk from "chalk";
 
 export interface Solution {
@@ -22,7 +22,7 @@ export function createSolver(solver: Solver): Solver {
 
 export async function getSolver(year: number, day: number): Promise<Solver> {
   const d = day.toString().padStart(2, "0");
-  const importPath = `./solvers/${year}/${d}`;
+  const importPath = `./solvers/${year}/${d}.ts`;
 
   const solver = await import(importPath);
   if (!(solver.default as any)[SolverBrand]) {

@@ -1,4 +1,4 @@
-import type { Vec2 } from "../linalg/vec2";
+import type { Vec2 } from "../linalg/vec2.ts";
 
 const DIRECTIONS = [
   // top, right, bottom, left

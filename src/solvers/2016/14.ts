@@ -1,5 +1,5 @@
-import { slidingWindow } from "../../lib/iter";
-import { createSolverWithString } from "../../solution";
+import { slidingWindow } from "../../lib/iter.ts";
+import { createSolverWithString } from "../../solution.ts";
 import { hash } from "node:crypto";
 
 // Returns first character that appears in a triple or undefined if none is found

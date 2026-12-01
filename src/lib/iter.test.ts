@@ -30,7 +30,7 @@ import {
   maxBy,
   productRepeat,
   accumulate,
-} from "./iter";
+} from "./iter.ts";
 
 describe("lib > iter", () => {
   describe("slidingWindow", () => {

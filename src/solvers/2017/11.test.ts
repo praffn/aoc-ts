@@ -1,6 +1,6 @@
 import test from "node:test";
-import { createLineReaderFromString } from "../../line-reader";
-import solver from "./11";
+import { createLineReaderFromString } from "../../line-reader.ts";
+import solver from "./11.ts";
 
 test("2017.11", async (t) => {
   const input = `se,sw,se,sw,sw,n,n,s,n,ne,sw,ne,ne,ne,ne,ne,sw,sw,s`;

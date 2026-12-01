@@ -1,6 +1,6 @@
-import { Array2D } from "../../lib/collections/array2d";
-import { range, sum } from "../../lib/iter";
-import { createSolverWithString } from "../../solution";
+import { Array2D } from "../../lib/collections/array2d.ts";
+import { range, sum } from "../../lib/iter.ts";
+import { createSolverWithString } from "../../solution.ts";
 
 // Inspired by https://lakret.net/blog/2023-12-15-aoc-days-13-14
 //

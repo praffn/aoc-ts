@@ -1,5 +1,5 @@
 import { describe, it } from "node:test";
-import { Queue } from "./queue";
+import { Queue } from "./queue.ts";
 
 describe("Queue", () => {
   describe("enqueue", () => {

@@ -1,7 +1,7 @@
-import { PriorityQueue } from "../../lib/collections/priority-queue";
-import { getOrSet } from "../../lib/dicts";
-import { min } from "../../lib/iter";
-import { createSolver } from "../../solution";
+import { PriorityQueue } from "../../lib/collections/priority-queue.ts";
+import { getOrSet } from "../../lib/dicts.ts";
+import { min } from "../../lib/iter.ts";
+import { createSolver } from "../../solution.ts";
 
 const STEP_DURATION = 60;
 const WORKERS = 5;

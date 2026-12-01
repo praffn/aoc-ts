@@ -1,5 +1,5 @@
-import { StructuralSet } from "../../lib/collections/structural-set";
-import { range } from "../../lib/iter";
+import { StructuralSet } from "../../lib/collections/structural-set.ts";
+import { range } from "../../lib/iter.ts";
 import {
   add,
   chebyshev,
@@ -9,8 +9,8 @@ import {
   sub,
   zero,
   type Vec2,
-} from "../../lib/linalg/vec2";
-import { createSolverWithLineArray } from "../../solution";
+} from "../../lib/linalg/vec2.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 /**
  * Parses input, returning a list of pairs of the direction to move and how many

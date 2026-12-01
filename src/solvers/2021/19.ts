@@ -1,5 +1,5 @@
-import { StructuralMap } from "../../lib/collections/structural-map";
-import { combinations, max, maxBy, range } from "../../lib/iter";
+import { StructuralMap } from "../../lib/collections/structural-map.ts";
+import { combinations, max, maxBy, range } from "../../lib/iter.ts";
 import {
   equals,
   hashKey,
@@ -8,8 +8,8 @@ import {
   sub,
   zero,
   type Vec3,
-} from "../../lib/linalg/vec3";
-import { createSolverWithString } from "../../solution";
+} from "../../lib/linalg/vec3.ts";
+import { createSolverWithString } from "../../solution.ts";
 
 // Huge thanks to boutell
 // I... struggled...

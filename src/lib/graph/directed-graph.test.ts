@@ -1,5 +1,5 @@
 import { describe, it } from "node:test";
-import { DirectedGraph } from "./directed-graph";
+import { DirectedGraph } from "./directed-graph.ts";
 
 describe("DirectedGraph", () => {
   describe("clear", () => {

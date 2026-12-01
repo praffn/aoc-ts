@@ -1,5 +1,5 @@
-import { chunk, sum } from "../../lib/iter";
-import { createSolverWithLineArray } from "../../solution";
+import { chunk, sum } from "../../lib/iter.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 const ordA = "A".charCodeAt(0);
 const orda = "a".charCodeAt(0);

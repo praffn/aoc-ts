@@ -1,6 +1,6 @@
-import { max } from "../../lib/iter";
-import { key, makeVec2, manhattan, type Vec2 } from "../../lib/linalg/vec2";
-import { createSolverWithLineArray } from "../../solution";
+import { max } from "../../lib/iter.ts";
+import { key, makeVec2, manhattan, type Vec2 } from "../../lib/linalg/vec2.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 function parseCoord(line: string): Vec2 {
   const [x, y] = line.split(", ").map((n) => Number.parseInt(n));

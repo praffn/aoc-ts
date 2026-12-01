@@ -1,7 +1,7 @@
-import { Array2D } from "../../lib/collections/array2d";
-import { Queue } from "../../lib/collections/queue";
-import { min, numericProduct } from "../../lib/iter";
-import { createSolverWithLineArray } from "../../solution";
+import { Array2D } from "../../lib/collections/array2d.ts";
+import { Queue } from "../../lib/collections/queue.ts";
+import { min, numericProduct } from "../../lib/iter.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 /**
  * Returns the sum of the risk levels for all low points in the height map

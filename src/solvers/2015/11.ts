@@ -1,5 +1,5 @@
-import { slidingWindow } from "../../lib/iter";
-import { createSolverWithString } from "../../solution";
+import { slidingWindow } from "../../lib/iter.ts";
+import { createSolverWithString } from "../../solution.ts";
 
 const MIN_CHAR_CODE = "a".charCodeAt(0);
 const MAX_CHAR_CODE = "z".charCodeAt(0);

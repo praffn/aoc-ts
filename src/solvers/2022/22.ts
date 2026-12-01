@@ -1,5 +1,5 @@
-import { StructuralMap } from "../../lib/collections/structural-map";
-import { minBy, range } from "../../lib/iter";
+import { StructuralMap } from "../../lib/collections/structural-map.ts";
+import { minBy, range } from "../../lib/iter.ts";
 import {
   add,
   directions,
@@ -7,9 +7,9 @@ import {
   makeVec2,
   mod as vecMod,
   type Vec2,
-} from "../../lib/linalg/vec2";
-import { mod } from "../../lib/math/math";
-import { createSolverWithLineArray } from "../../solution";
+} from "../../lib/linalg/vec2.ts";
+import { mod } from "../../lib/math/math.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 // NOTE! This solver ONLY works for this specific cube net:
 //

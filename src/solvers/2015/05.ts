@@ -1,5 +1,5 @@
-import { slidingWindow } from "../../lib/iter";
-import { createSolver } from "../../solution";
+import { slidingWindow } from "../../lib/iter.ts";
+import { createSolver } from "../../solution.ts";
 
 function isVowel(c: string) {
   return "aeiou".includes(c);

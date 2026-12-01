@@ -1,5 +1,5 @@
-import { combinations } from "../../lib/iter";
-import { createSolver } from "../../solution";
+import { combinations } from "../../lib/iter.ts";
+import { createSolver } from "../../solution.ts";
 
 function divides(a: number, b: number) {
   return a % b === 0 || b % a === 0;

@@ -1,4 +1,4 @@
-import { createSolverWithString } from "../../solution";
+import { createSolverWithString } from "../../solution.ts";
 
 function deliverPresents(directions: string): Map<string, number> {
   const giftMap = new Map<string, number>();

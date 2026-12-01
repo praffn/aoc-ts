@@ -1,5 +1,5 @@
-import { Range } from "../../lib/range";
-import { createSolverWithString } from "../../solution";
+import { Range } from "../../lib/range.ts";
+import { createSolverWithString } from "../../solution.ts";
 
 function parse(input: string) {
   const rawRanges = input.split(",");

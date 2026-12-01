@@ -1,5 +1,5 @@
 import test, { describe } from "node:test";
-import { climb } from "./01";
+import { climb } from "./01.ts";
 
 test("2015.01", (t) => {
   const cases = [

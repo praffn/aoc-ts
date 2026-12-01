@@ -1,4 +1,4 @@
-import { createSolver } from "../../solution";
+import { createSolver } from "../../solution.ts";
 
 function applyMask(value: bigint, mask: string) {
   const or = BigInt(Number.parseInt(mask.replaceAll("X", "0"), 2));

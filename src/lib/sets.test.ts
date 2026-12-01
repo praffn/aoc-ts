@@ -1,5 +1,5 @@
 import { describe, it } from "node:test";
-import { intersection, union } from "./sets";
+import { intersection, union } from "./sets.ts";
 
 describe("sets", () => {
   describe("union", () => {

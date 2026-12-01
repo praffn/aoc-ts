@@ -1,4 +1,4 @@
-import { createSolverWithString } from "../../solution";
+import { createSolverWithString } from "../../solution.ts";
 
 export function lookAndSay(input: Uint8Array, rounds: number) {
   let current = new Uint8Array(input);

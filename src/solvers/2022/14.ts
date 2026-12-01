@@ -1,5 +1,5 @@
-import { StructuralSet } from "../../lib/collections/structural-set";
-import { slidingWindow } from "../../lib/iter";
+import { StructuralSet } from "../../lib/collections/structural-set.ts";
+import { slidingWindow } from "../../lib/iter.ts";
 import {
   add,
   directions,
@@ -9,8 +9,8 @@ import {
   sign,
   sub,
   type Vec2,
-} from "../../lib/linalg/vec2";
-import { createSolverWithLineArray } from "../../solution";
+} from "../../lib/linalg/vec2.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 type Map = {
   rock: StructuralSet<Vec2>;

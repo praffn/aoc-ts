@@ -1,5 +1,5 @@
-import { range } from "../../lib/iter";
-import { createSolverWithString } from "../../solution";
+import { range } from "../../lib/iter.ts";
+import { createSolverWithString } from "../../solution.ts";
 
 export default createSolverWithString(async (input) => {
   const crabs = input.split(",").map((n) => Number.parseInt(n, 10));

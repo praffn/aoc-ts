@@ -1,4 +1,4 @@
-import { createSolverWithString } from "../../solution";
+import { createSolverWithString } from "../../solution.ts";
 
 function count(obj: any, withRed: boolean): number {
   if (typeof obj === "string") {

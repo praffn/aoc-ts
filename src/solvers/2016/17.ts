@@ -1,6 +1,6 @@
-import { PriorityQueue } from "../../lib/collections/priority-queue";
-import { add, type Vec2 } from "../../lib/linalg/vec2";
-import { createSolverWithString } from "../../solution";
+import { PriorityQueue } from "../../lib/collections/priority-queue.ts";
+import { add, type Vec2 } from "../../lib/linalg/vec2.ts";
+import { createSolverWithString } from "../../solution.ts";
 import { hash } from "node:crypto";
 
 const DIRECTIONS = [

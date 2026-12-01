@@ -1,5 +1,5 @@
-import { sum } from "../../lib/iter";
-import { createSolverWithLineArray } from "../../solution";
+import { sum } from "../../lib/iter.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 function strategyOne(sleepSchedule: Map<number, Array<number>>) {
   // first we find the guard that has the highest sleep minutes

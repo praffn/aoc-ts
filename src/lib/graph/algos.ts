@@ -1,4 +1,4 @@
-import type { DirectedGraph } from "./directed-graph";
+import type { DirectedGraph } from "./directed-graph.ts";
 
 export function* allPaths<V>(
   graph: DirectedGraph<V>,

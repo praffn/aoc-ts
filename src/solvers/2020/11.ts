@@ -1,7 +1,7 @@
-import { Grid2D } from "../../lib/grid/grid2d";
-import { count } from "../../lib/iter";
-import { allDirections } from "../../lib/linalg/vec2";
-import { createSolverWithLineArray } from "../../solution";
+import { Grid2D } from "../../lib/grid/grid2d.ts";
+import { count } from "../../lib/iter.ts";
+import { allDirections } from "../../lib/linalg/vec2.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 /**
  * Returns the number of directly adjacent neighbors that are occupied

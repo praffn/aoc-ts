@@ -1,7 +1,7 @@
-import { StructuralSet } from "../../lib/collections/structural-set";
-import { minMax, range } from "../../lib/iter";
-import { key, makeVec2, type Vec2 } from "../../lib/linalg/vec2";
-import { createSolverWithString } from "../../solution";
+import { StructuralSet } from "../../lib/collections/structural-set.ts";
+import { minMax, range } from "../../lib/iter.ts";
+import { key, makeVec2, type Vec2 } from "../../lib/linalg/vec2.ts";
+import { createSolverWithString } from "../../solution.ts";
 
 type Algorithm = Array<boolean>;
 

@@ -1,6 +1,6 @@
-import { count } from "../../lib/iter";
-import { Range } from "../../lib/range";
-import { createSolverWithLineArray } from "../../solution";
+import { count } from "../../lib/iter.ts";
+import { Range } from "../../lib/range.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 function parse(input: Array<string>): Array<[Range, Range]> {
   const ranges: Array<[Range, Range]> = [];

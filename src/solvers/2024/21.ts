@@ -1,6 +1,6 @@
-import { Grid2D } from "../../lib/grid/grid2d";
-import { equals, key, makeVec2, sub, type Vec2 } from "../../lib/linalg/vec2";
-import { createSolverWithLineArray } from "../../solution";
+import { Grid2D } from "../../lib/grid/grid2d.ts";
+import { equals, key, makeVec2, sub, type Vec2 } from "../../lib/linalg/vec2.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 const directionToButton: Record<string, string> = {
   "0,-1": "^",

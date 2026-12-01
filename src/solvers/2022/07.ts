@@ -1,5 +1,5 @@
-import { accumulate, min, sum } from "../../lib/iter";
-import { createSolverWithLineArray } from "../../solution";
+import { accumulate, min, sum } from "../../lib/iter.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 function parseFileSystem(input: Array<string>) {
   const dirs = new Map<string, number>();

@@ -1,7 +1,7 @@
-import { chunk } from "../../lib/iter";
-import { makeVec2, zero } from "../../lib/linalg/vec2";
-import { createSolverWithString } from "../../solution";
-import { HALT_TERMINATED, IntcodeCPU } from "./intcode";
+import { chunk } from "../../lib/iter.ts";
+import { makeVec2, zero } from "../../lib/linalg/vec2.ts";
+import { createSolverWithString } from "../../solution.ts";
+import { HALT_TERMINATED, IntcodeCPU } from "./intcode.ts";
 
 /**
  * Runs a single iteration of the game and returns the number of block tiles.

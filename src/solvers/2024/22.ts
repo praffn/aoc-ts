@@ -1,5 +1,5 @@
-import { max } from "../../lib/iter";
-import { createSolver } from "../../solution";
+import { max } from "../../lib/iter.ts";
+import { createSolver } from "../../solution.ts";
 
 function* generateSecretNumber(seed: bigint): Iterable<bigint> {
   let secretNumber = seed;

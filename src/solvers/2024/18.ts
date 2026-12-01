@@ -1,5 +1,5 @@
-import { add, equals, makeVec2, key, type Vec2 } from "../../lib/linalg/vec2";
-import { createSolverWithLineArray } from "../../solution";
+import { add, equals, makeVec2, key, type Vec2 } from "../../lib/linalg/vec2.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 const directions = [
   makeVec2(0, 1),

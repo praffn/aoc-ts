@@ -1,4 +1,4 @@
-import { mod as scalarMod } from "../math/math";
+import { mod as scalarMod } from "../math/math.ts";
 
 export interface Vec2 {
   x: number;

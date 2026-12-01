@@ -1,5 +1,5 @@
-import { enumerate, slidingWindow } from "../../lib/iter";
-import { createSolverWithString } from "../../solution";
+import { enumerate, slidingWindow } from "../../lib/iter.ts";
+import { createSolverWithString } from "../../solution.ts";
 
 /**
  * Returns the first index of the character that causes it and the `windowSize`

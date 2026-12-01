@@ -1,6 +1,6 @@
-import { count } from "../../lib/iter";
-import { add, directions, key, makeVec2 } from "../../lib/linalg/vec2";
-import { createSolverWithString } from "../../solution";
+import { count } from "../../lib/iter.ts";
+import { add, directions, key, makeVec2 } from "../../lib/linalg/vec2.ts";
+import { createSolverWithString } from "../../solution.ts";
 
 const DIRS = {
   N: directions.north,

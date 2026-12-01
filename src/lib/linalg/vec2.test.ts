@@ -8,7 +8,7 @@ import {
   scale,
   sign,
   sub,
-} from "./vec2";
+} from "./vec2.ts";
 
 describe("linalg/vec2", () => {
   describe("makeVec2", () => {

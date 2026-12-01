@@ -1,8 +1,8 @@
-import { Array2D } from "../../lib/collections/array2d";
-import { StructuralMap } from "../../lib/collections/structural-map";
-import { combinations, enumerate, range } from "../../lib/iter";
-import { key, makeVec2, type Vec2 } from "../../lib/linalg/vec2";
-import { createSolverWithLineArray } from "../../solution";
+import { Array2D } from "../../lib/collections/array2d.ts";
+import { StructuralMap } from "../../lib/collections/structural-map.ts";
+import { combinations, enumerate, range } from "../../lib/iter.ts";
+import { key, makeVec2, type Vec2 } from "../../lib/linalg/vec2.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 function emptyIndices(it: IteratorObject<Array<string>>) {
   return new Set(

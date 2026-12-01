@@ -1,4 +1,4 @@
-import { StructuralMap } from "../../lib/collections/structural-map";
+import { StructuralMap } from "../../lib/collections/structural-map.ts";
 import {
   add,
   directions,
@@ -6,10 +6,10 @@ import {
   makeVec2,
   zero,
   type Vec2,
-} from "../../lib/linalg/vec2";
-import { createSolverWithString } from "../../solution";
-import { HALT_TERMINATED, IntcodeCPU } from "./intcode";
-import { Grid2D } from "../../lib/grid/grid2d";
+} from "../../lib/linalg/vec2.ts";
+import { createSolverWithString } from "../../solution.ts";
+import { HALT_TERMINATED, IntcodeCPU } from "./intcode.ts";
+import { Grid2D } from "../../lib/grid/grid2d.ts";
 
 /**
  * Turns the direction 90 degrees to the left if turn is 0, otherwise right

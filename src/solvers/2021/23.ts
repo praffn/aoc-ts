@@ -1,6 +1,6 @@
-import { ComparePriorityQueue } from "../../lib/collections/compare-priority-queue";
-import { zip } from "../../lib/iter";
-import { createSolverWithLineArray } from "../../solution";
+import { ComparePriorityQueue } from "../../lib/collections/compare-priority-queue.ts";
+import { zip } from "../../lib/iter.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 /*
  * I struggled with this.

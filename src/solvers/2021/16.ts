@@ -1,5 +1,5 @@
-import { chunk } from "../../lib/iter";
-import { createSolverWithString } from "../../solution";
+import { chunk } from "../../lib/iter.ts";
+import { createSolverWithString } from "../../solution.ts";
 
 //#region BitScanner
 

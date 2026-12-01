@@ -1,12 +1,12 @@
-import { range } from "../../lib/iter";
+import { range } from "../../lib/iter.ts";
 import {
   add,
   directions,
   key,
   makeVec2,
   type Vec2,
-} from "../../lib/linalg/vec2";
-import { createSolver } from "../../solution";
+} from "../../lib/linalg/vec2.ts";
+import { createSolver } from "../../solution.ts";
 
 function* getRange(value: string) {
   if (value.includes("..")) {

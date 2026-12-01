@@ -1,4 +1,4 @@
-import { createSolver } from "../../solution";
+import { createSolver } from "../../solution.ts";
 
 function isValidTriangle(a: number, b: number, c: number): boolean {
   return a + b > c && a + c > b && b + c > a;

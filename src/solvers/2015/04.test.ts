@@ -1,6 +1,6 @@
 import test from "node:test";
-import { createLineReaderFromString } from "../../line-reader";
-import solver from "./04";
+import { createLineReaderFromString } from "../../line-reader.ts";
+import solver from "./04.ts";
 
 const inputs = [
   ["abcdef", 609043, 6742839],

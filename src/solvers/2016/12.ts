@@ -1,5 +1,5 @@
-import { createSolverWithLineArray } from "../../solution";
-import { AssemBunnyCPU } from "./assembunny";
+import { createSolverWithLineArray } from "../../solution.ts";
+import { AssemBunnyCPU } from "./assembunny.ts";
 
 export default createSolverWithLineArray(async (input) => {
   const instructions = input.map((line) => line.split(" "));

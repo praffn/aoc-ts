@@ -1,5 +1,5 @@
-import { enumerate, range, sum } from "../../lib/iter";
-import { createSolverWithLineArray } from "../../solution";
+import { enumerate, range, sum } from "../../lib/iter.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 const INDICES = [-2, -1, 0, 1, 2];
 function nextGeneration(state: Set<number>, recipe: Set<string>) {

@@ -1,5 +1,5 @@
-import { counter } from "../../lib/iter";
-import { createSolver } from "../../solution";
+import { counter } from "../../lib/iter.ts";
+import { createSolver } from "../../solution.ts";
 
 function findRoot(children: Map<string, Array<string>>): string {
   // Root must be the key that is not a child of any other key.

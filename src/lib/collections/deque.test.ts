@@ -1,5 +1,5 @@
 import { describe, it } from "node:test";
-import { Deque } from "./deque";
+import { Deque } from "./deque.ts";
 
 describe("Deque", () => {
   describe("pushFront", () => {

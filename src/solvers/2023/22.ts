@@ -1,5 +1,5 @@
-import { makeVec3, type Vec3 } from "../../lib/linalg/vec3";
-import { createSolverWithLineArray } from "../../solution";
+import { makeVec3, type Vec3 } from "../../lib/linalg/vec3.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 type Brick = {
   start: Vec3;

@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
-import { ComparePriorityQueue } from "./compare-priority-queue";
-import { makeVec2, reverseLexicographicalCompare } from "../linalg/vec2";
+import { ComparePriorityQueue } from "./compare-priority-queue.ts";
+import { makeVec2, reverseLexicographicalCompare } from "../linalg/vec2.ts";
 
 describe("PriorityQueue", () => {
   describe("dequeue", () => {

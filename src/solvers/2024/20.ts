@@ -1,7 +1,7 @@
-import { Grid2D } from "../../lib/grid/grid2d";
-import { combinations } from "../../lib/iter";
-import { key, makeVec2, type Vec2 } from "../../lib/linalg/vec2";
-import { createSolverWithLineArray } from "../../solution";
+import { Grid2D } from "../../lib/grid/grid2d.ts";
+import { combinations } from "../../lib/iter.ts";
+import { key, makeVec2, type Vec2 } from "../../lib/linalg/vec2.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 function manhattan(a: Vec2, b: Vec2) {
   return Math.abs(a.x - b.x) + Math.abs(a.y - b.y);

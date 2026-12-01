@@ -1,7 +1,7 @@
-import { StructuralSet } from "../../lib/collections/structural-set";
-import { count, range } from "../../lib/iter";
-import { add, key, makeVec3, type Vec3 } from "../../lib/linalg/vec3";
-import { createSolverWithLineArray } from "../../solution";
+import { StructuralSet } from "../../lib/collections/structural-set.ts";
+import { count, range } from "../../lib/iter.ts";
+import { add, key, makeVec3, type Vec3 } from "../../lib/linalg/vec3.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 /**
  * Used for neighbor counting.

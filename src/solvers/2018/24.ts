@@ -1,5 +1,5 @@
-import { createSolverWithLineArray } from "../../solution";
-import { sum } from "../../lib/iter";
+import { createSolverWithLineArray } from "../../solution.ts";
+import { sum } from "../../lib/iter.ts";
 
 type Group = {
   allegiance: string;

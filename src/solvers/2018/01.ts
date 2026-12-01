@@ -1,4 +1,4 @@
-import { createSolverWithNumberArray } from "../../solution";
+import { createSolverWithNumberArray } from "../../solution.ts";
 
 function findCumulativeFrequency(frequencies: Array<number>): number {
   return frequencies.reduce((acc, frequency) => acc + frequency, 0);

@@ -1,5 +1,5 @@
 import test from "node:test";
-import { computeRequiredWrappingMaterials } from "./02";
+import { computeRequiredWrappingMaterials } from "./02.ts";
 
 test("2015.02", (t) => {
   const cases = [

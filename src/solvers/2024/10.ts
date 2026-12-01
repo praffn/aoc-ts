@@ -1,7 +1,7 @@
-import { allPaths } from "../../lib/graph/algos";
-import { DirectedGraph } from "../../lib/graph/directed-graph";
-import { Grid2D } from "../../lib/grid/grid2d";
-import { createSolverWithLineArray } from "../../solution";
+import { allPaths } from "../../lib/graph/algos.ts";
+import { DirectedGraph } from "../../lib/graph/directed-graph.ts";
+import { Grid2D } from "../../lib/grid/grid2d.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 export default createSolverWithLineArray(async (input) => {
   // the topographic map

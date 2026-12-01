@@ -1,5 +1,5 @@
 import { describe, it } from "node:test";
-import { gcd, lcm, mod, modexp } from "./bigmath";
+import { gcd, lcm, mod, modexp } from "./bigmath.ts";
 
 describe("lib/math/bigmath", () => {
   describe("mod", () => {

@@ -1,5 +1,5 @@
-import { Grid2D } from "../../lib/grid/grid2d";
-import { createSolverWithLineArray } from "../../solution";
+import { Grid2D } from "../../lib/grid/grid2d.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 // Heavy inspiration from https://github.com/michel-kraemer/adventofcode-rust/blob/main/2024/day12/src/main.rs
 

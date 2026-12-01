@@ -1,6 +1,6 @@
-import { Array2D } from "../../lib/collections/array2d";
-import { numericProduct, range, zip } from "../../lib/iter";
-import { createSolverWithString } from "../../solution";
+import { Array2D } from "../../lib/collections/array2d.ts";
+import { numericProduct, range, zip } from "../../lib/iter.ts";
+import { createSolverWithString } from "../../solution.ts";
 
 // Code here is heavily inspired by Seth Geoghegan's solution:
 //    https://sethgeoghegan.com/advent-of-code-2020

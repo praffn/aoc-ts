@@ -1,4 +1,4 @@
-import { createSolverWithString } from "../../solution";
+import { createSolverWithString } from "../../solution.ts";
 
 function toCharCodes(s: Array<string>) {
   return new Uint8Array(s.map((c) => c.charCodeAt(0)));

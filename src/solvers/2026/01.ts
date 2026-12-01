@@ -1,6 +1,6 @@
-import { PriorityQueue } from "../../lib/collections/priority-queue";
-import { counter, numericProduct } from "../../lib/iter";
-import { createSolverWithNumberArray } from "../../solution";
+import { PriorityQueue } from "../../lib/collections/priority-queue.ts";
+import { counter, numericProduct } from "../../lib/iter.ts";
+import { createSolverWithNumberArray } from "../../solution.ts";
 
 export default createSolverWithNumberArray(async (input) => {
   const counts = counter(input);

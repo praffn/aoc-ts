@@ -1,4 +1,4 @@
-import { createSolverWithString } from "../../solution";
+import { createSolverWithString } from "../../solution.ts";
 
 function decompressedLength(input: string, v2 = false): number {
   let length = 0;

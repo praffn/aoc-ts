@@ -1,5 +1,5 @@
-import { combinations } from "../../lib/iter";
-import { createSolverWithNumberArray } from "../../solution";
+import { combinations } from "../../lib/iter.ts";
+import { createSolverWithNumberArray } from "../../solution.ts";
 
 export default createSolverWithNumberArray(async (input) => {
   let first = -1;

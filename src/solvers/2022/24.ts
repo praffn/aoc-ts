@@ -1,4 +1,4 @@
-import { StructuralSet } from "../../lib/collections/structural-set";
+import { StructuralSet } from "../../lib/collections/structural-set.ts";
 import {
   add,
   cardinalDirections,
@@ -7,8 +7,8 @@ import {
   makeVec2,
   zero,
   type Vec2,
-} from "../../lib/linalg/vec2";
-import { createSolverWithLineArray } from "../../solution";
+} from "../../lib/linalg/vec2.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 type Blizzard = [position: Vec2, direction: Vec2];
 

@@ -1,6 +1,6 @@
 import test from "node:test";
-import { createLineReaderFromString } from "../../line-reader";
-import solver from "./18";
+import { createLineReaderFromString } from "../../line-reader.ts";
+import solver from "./18.ts";
 
 test("2021.18", async (t) => {
   const input = `[[[0,[5,8]],[[1,7],[9,6]]],[[4,[1,2]],[[1,4],2]]]

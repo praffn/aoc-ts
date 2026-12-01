@@ -1,6 +1,6 @@
 import test from "node:test";
-import { createLineReaderFromString } from "../../line-reader";
-import solver from "./15";
+import { createLineReaderFromString } from "../../line-reader.ts";
+import solver from "./15.ts";
 
 test("2016.15", async (t) => {
   const input = `Disc #1 has 5 positions; at time=0, it is at position 2.

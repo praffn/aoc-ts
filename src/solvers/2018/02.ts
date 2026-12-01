@@ -1,5 +1,5 @@
-import { combinations, counter } from "../../lib/iter";
-import { createSolverWithLineArray } from "../../solution";
+import { combinations, counter } from "../../lib/iter.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 function solveFirst(ids: Array<string>) {
   let containsTwo = 0;

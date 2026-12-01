@@ -1,5 +1,5 @@
-import { sum } from "../../lib/iter";
-import { createSolverWithString } from "../../solution";
+import { sum } from "../../lib/iter.ts";
+import { createSolverWithString } from "../../solution.ts";
 
 //#region Types & Parsing
 

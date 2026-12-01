@@ -1,6 +1,6 @@
-import { Array2D } from "../../lib/collections/array2d";
-import { cardinalDirections, type Vec2 } from "../../lib/linalg/vec2";
-import { createSolverWithLineArray } from "../../solution";
+import { Array2D } from "../../lib/collections/array2d.ts";
+import { cardinalDirections, type Vec2 } from "../../lib/linalg/vec2.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 /**
  * Taces a line of sight in the given direction from the given position.

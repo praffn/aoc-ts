@@ -1,5 +1,5 @@
-import { counter } from "../../lib/iter";
-import { createSolver } from "../../solution";
+import { counter } from "../../lib/iter.ts";
+import { createSolver } from "../../solution.ts";
 
 const re = /(\d+)-(\d+) (\w): (\w+)/;
 function getValidity(line: string): [boolean, boolean] {

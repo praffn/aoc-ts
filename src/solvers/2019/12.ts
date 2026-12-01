@@ -1,6 +1,6 @@
-import { combinations, range } from "../../lib/iter";
-import { lcm } from "../../lib/math/math";
-import { createSolverWithLineArray } from "../../solution";
+import { combinations, range } from "../../lib/iter.ts";
+import { lcm } from "../../lib/math/math.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 const re = /<x=(-?\d+), y=(-?\d+), z=(-?\d+)>/;
 /**

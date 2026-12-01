@@ -1,4 +1,4 @@
-import { createSolverWithString } from "../../solution";
+import { createSolverWithString } from "../../solution.ts";
 import { hash } from "node:crypto";
 
 export default createSolverWithString(async (input) => {

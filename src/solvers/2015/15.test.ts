@@ -1,6 +1,6 @@
 import test from "node:test";
-import { createLineReaderFromString } from "../../line-reader";
-import solver from "./15";
+import { createLineReaderFromString } from "../../line-reader.ts";
+import solver from "./15.ts";
 
 test("2015.15", async (t) => {
   const input = `Butterscotch: capacity -1, durability -2, flavor 6, texture 3, calories 8

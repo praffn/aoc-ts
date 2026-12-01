@@ -1,5 +1,5 @@
-import { describe, it, TestContext } from "node:test";
-import { Array2D } from "./array2d";
+import { describe, it, type TestContext } from "node:test";
+import { Array2D } from "./array2d.ts";
 
 function assertEquals(
   t: TestContext,

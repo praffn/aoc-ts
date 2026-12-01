@@ -4,8 +4,8 @@ import {
   directions,
   add,
   equals,
-} from "../../lib/linalg/vec2";
-import { createSolverWithLineArray } from "../../solution";
+} from "../../lib/linalg/vec2.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 type Cart = {
   position: Vec2;

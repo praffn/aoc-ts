@@ -1,4 +1,4 @@
-import { Grid2D } from "../../lib/grid/grid2d";
+import { Grid2D } from "../../lib/grid/grid2d.ts";
 import {
   combinations,
   enumerate,
@@ -6,9 +6,9 @@ import {
   range,
   slidingWindow,
   sum,
-} from "../../lib/iter";
-import { equals, key, makeVec2, type Vec2 } from "../../lib/linalg/vec2";
-import { createSolverWithLineArray } from "../../solution";
+} from "../../lib/iter.ts";
+import { equals, key, makeVec2, type Vec2 } from "../../lib/linalg/vec2.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 function bfs(grid: Grid2D<string>, start: Vec2, end: Vec2) {
   const queue: Array<[Vec2, number]> = [[start, 0]];

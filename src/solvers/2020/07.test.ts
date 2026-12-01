@@ -1,6 +1,6 @@
 import test from "node:test";
-import { createLineReaderFromString } from "../../line-reader";
-import solver from "./07";
+import { createLineReaderFromString } from "../../line-reader.ts";
+import solver from "./07.ts";
 
 test("2020.07", async (t) => {
   const input = `light red bags contain 1 bright white bag, 2 muted yellow bags.

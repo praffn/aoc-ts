@@ -1,6 +1,6 @@
 import test from "node:test";
-import solver from "./06";
-import { createLineReaderFromString } from "../../line-reader";
+import solver from "./06.ts";
+import { createLineReaderFromString } from "../../line-reader.ts";
 
 test("2015.06", async (t) => {
   const input = `turn on 0,0 through 999,999

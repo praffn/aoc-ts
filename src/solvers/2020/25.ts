@@ -1,5 +1,5 @@
-import { modexp } from "../../lib/math/math";
-import { createSolverWithNumberArray } from "../../solution";
+import { modexp } from "../../lib/math/math.ts";
+import { createSolverWithNumberArray } from "../../solution.ts";
 
 const m = 20201227;
 

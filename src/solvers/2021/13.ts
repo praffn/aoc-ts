@@ -1,6 +1,6 @@
-import { StructuralSet } from "../../lib/collections/structural-set";
-import { key, makeVec2, type Vec2 } from "../../lib/linalg/vec2";
-import { createSolverWithString } from "../../solution";
+import { StructuralSet } from "../../lib/collections/structural-set.ts";
+import { key, makeVec2, type Vec2 } from "../../lib/linalg/vec2.ts";
+import { createSolverWithString } from "../../solution.ts";
 
 /**
  * Takes a set of points, an axis to fold along and a value to fold at.

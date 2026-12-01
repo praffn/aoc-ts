@@ -1,4 +1,4 @@
-import { Queue } from "../../lib/collections/queue";
+import { Queue } from "../../lib/collections/queue.ts";
 
 export type Memory = Array<number>;
 

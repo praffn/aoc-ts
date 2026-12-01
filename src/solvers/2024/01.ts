@@ -1,4 +1,4 @@
-import { createSolver, createSolverWithLineArray } from "../../solution";
+import { createSolver, createSolverWithLineArray } from "../../solution.ts";
 
 export default createSolver(async (input) => {
   const left = [];

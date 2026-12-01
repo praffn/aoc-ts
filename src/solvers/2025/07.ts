@@ -1,5 +1,5 @@
-import { StructuralMap } from "../../lib/collections/structural-map";
-import { createSolverWithLineArray } from "../../solution";
+import { StructuralMap } from "../../lib/collections/structural-map.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 interface ParseResult {
   allSplitters: Array<Set<number>>;

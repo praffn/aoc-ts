@@ -1,4 +1,4 @@
-import { createSolverWithLineArray } from "../../solution";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 export default createSolverWithLineArray(async (input) => {
   // let z = 0x10000;

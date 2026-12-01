@@ -1,4 +1,4 @@
-import { combinations } from "../../lib/iter";
+import { combinations } from "../../lib/iter.ts";
 import {
   add,
   equals,
@@ -6,8 +6,8 @@ import {
   makeVec3,
   manhattan,
   type Vec3,
-} from "../../lib/linalg/vec3";
-import { createSolver } from "../../solution";
+} from "../../lib/linalg/vec3.ts";
+import { createSolver } from "../../solution.ts";
 
 type Particle = {
   id: number;

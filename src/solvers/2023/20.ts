@@ -1,8 +1,8 @@
-import { Deque } from "../../lib/collections/deque";
-import { DirectedGraph } from "../../lib/graph/directed-graph";
-import { range } from "../../lib/iter";
-import { lcm } from "../../lib/math/math";
-import { createSolverWithLineArray } from "../../solution";
+import { Deque } from "../../lib/collections/deque.ts";
+import { DirectedGraph } from "../../lib/graph/directed-graph.ts";
+import { range } from "../../lib/iter.ts";
+import { lcm } from "../../lib/math/math.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 const LOW = Symbol("low");
 const HIGH = Symbol("high");

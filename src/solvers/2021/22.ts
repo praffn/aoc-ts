@@ -1,5 +1,5 @@
-import { StructuralMap } from "../../lib/collections/structural-map";
-import { sum } from "../../lib/iter";
+import { StructuralMap } from "../../lib/collections/structural-map.ts";
+import { sum } from "../../lib/iter.ts";
 import {
   key,
   makeVec3,
@@ -8,8 +8,8 @@ import {
   min,
   max,
   lte,
-} from "../../lib/linalg/vec3";
-import { createSolverWithLineArray } from "../../solution";
+} from "../../lib/linalg/vec3.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 // Thanks to Boojum for the idea of using signed volume bounding boxes.
 // https://www.reddit.com/r/adventofcode/comments/rlxhmg/comment/hpizza8

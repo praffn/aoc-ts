@@ -1,5 +1,5 @@
-import { enumerate, sum } from "../../lib/iter";
-import { createSolverWithString } from "../../solution";
+import { enumerate, sum } from "../../lib/iter.ts";
+import { createSolverWithString } from "../../solution.ts";
 
 function hash(str: string): number {
   let v = 0;

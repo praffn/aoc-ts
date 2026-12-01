@@ -1,5 +1,5 @@
-import { chain, combinations } from "../../lib/iter";
-import { createSolver } from "../../solution";
+import { chain, combinations } from "../../lib/iter.ts";
+import { createSolver } from "../../solution.ts";
 
 type Item = {
   element: string;

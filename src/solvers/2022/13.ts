@@ -1,5 +1,5 @@
-import { chunk, enumerate, zip } from "../../lib/iter";
-import { createSolverWithLineArray } from "../../solution";
+import { chunk, enumerate, zip } from "../../lib/iter.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 type Data = number | Array<Data>;
 

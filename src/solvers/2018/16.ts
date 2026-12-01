@@ -1,6 +1,6 @@
-import { range } from "../../lib/iter";
-import { createSolverWithLineArray } from "../../solution";
-import { OPCODES, type OpcodeFn, type Registers } from "./device";
+import { range } from "../../lib/iter.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
+import { OPCODES, type OpcodeFn, type Registers } from "./device.ts";
 
 type Instruction = [number, number, number, number];
 type Snapshot = {

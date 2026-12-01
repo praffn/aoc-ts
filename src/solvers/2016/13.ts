@@ -1,6 +1,6 @@
-import { PriorityQueue } from "../../lib/collections/priority-queue";
-import { add, equals as vecEquals, type Vec2 } from "../../lib/linalg/vec2";
-import { createSolverWithString } from "../../solution";
+import { PriorityQueue } from "../../lib/collections/priority-queue.ts";
+import { add, equals as vecEquals, type Vec2 } from "../../lib/linalg/vec2.ts";
+import { createSolverWithString } from "../../solution.ts";
 
 // Returns the number of bits set in n
 function popcount(n: number): number {

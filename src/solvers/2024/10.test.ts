@@ -1,6 +1,6 @@
 import test from "node:test";
-import { createLineReaderFromString } from "../../line-reader";
-import solver from "./10";
+import { createLineReaderFromString } from "../../line-reader.ts";
+import solver from "./10.ts";
 
 test("2024.10", async (t) => {
   const input = `89010123

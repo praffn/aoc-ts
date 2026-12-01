@@ -1,4 +1,4 @@
-import { createSolver } from "../../solution";
+import { createSolver } from "../../solution.ts";
 
 function condition(op: string, n: number, v: number) {
   switch (op) {

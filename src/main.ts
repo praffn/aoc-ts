@@ -1,6 +1,6 @@
 import { parseArgs, type ParseArgsConfig } from "node:util";
-import { createLineReader } from "./line-reader";
-import { getSolver, prettyPrintSolution } from "./solution";
+import { createLineReader } from "./line-reader.ts";
+import { getSolver, prettyPrintSolution } from "./solution.ts";
 
 const parseArgsConfig = {
   options: {

@@ -1,5 +1,5 @@
-import { count, isNonDecreasing, range } from "../../lib/iter";
-import { createSolverWithString } from "../../solution";
+import { count, isNonDecreasing, range } from "../../lib/iter.ts";
+import { createSolverWithString } from "../../solution.ts";
 
 function hasDouble(digits: Array<number>) {
   for (let i = 1; i < digits.length; i++) {

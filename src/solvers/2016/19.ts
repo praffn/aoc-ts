@@ -1,4 +1,4 @@
-import { createSolverWithNumber } from "../../solution";
+import { createSolverWithNumber } from "../../solution.ts";
 
 function closestPowerOfTwo(n: number) {
   return 2 ** Math.floor(Math.log2(n));

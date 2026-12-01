@@ -1,4 +1,4 @@
-import { createSolverWithLineArray } from "../../solution";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 // is this too hacky? thanks https://www.reddit.com/r/adventofcode/comments/7lms6p/comment/drnjld2
 export default createSolverWithLineArray(async (input) => {

@@ -1,7 +1,7 @@
-import { StructuralSet } from "../../lib/collections/structural-set";
-import { range } from "../../lib/iter";
-import { add, key, makeVec3, zero, type Vec3 } from "../../lib/linalg/vec3";
-import { createSolver } from "../../solution";
+import { StructuralSet } from "../../lib/collections/structural-set.ts";
+import { range } from "../../lib/iter.ts";
+import { add, key, makeVec3, zero, type Vec3 } from "../../lib/linalg/vec3.ts";
+import { createSolver } from "../../solution.ts";
 
 /*
  * Again, a huge thanks to Red Blob Games for the excellent reference manual

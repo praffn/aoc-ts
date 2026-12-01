@@ -1,5 +1,5 @@
-import { StructuralSet } from "../../lib/collections/structural-set";
-import { DirectedGraph } from "../../lib/graph/directed-graph";
+import { StructuralSet } from "../../lib/collections/structural-set.ts";
+import { DirectedGraph } from "../../lib/graph/directed-graph.ts";
 import {
   add,
   cross,
@@ -9,8 +9,8 @@ import {
   makeVec2,
   type Vec2,
   zero,
-} from "../../lib/linalg/vec2";
-import { createSolverWithLineArray } from "../../solution";
+} from "../../lib/linalg/vec2.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 /**
  * Parses the input and returns the position of the animal and the directed

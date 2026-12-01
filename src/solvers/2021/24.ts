@@ -1,5 +1,5 @@
-import { productRepeat, range } from "../../lib/iter";
-import { createSolverWithLineArray } from "../../solution";
+import { productRepeat, range } from "../../lib/iter.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 function* parseSections(input: Array<string>) {
   let current: Array<string> = [];

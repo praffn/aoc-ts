@@ -1,5 +1,5 @@
-import { chunkWhile } from "../../lib/iter";
-import { createSolverWithLineArray } from "../../solution";
+import { chunkWhile } from "../../lib/iter.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 /**
  * A rule is either a terminal (a string) or it is an array of sequences.

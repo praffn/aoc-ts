@@ -1,13 +1,13 @@
-import { UndirectedGraph } from "../../lib/graph/undirected-graph";
-import { combinations } from "../../lib/iter";
+import { UndirectedGraph } from "../../lib/graph/undirected-graph.ts";
+import { combinations } from "../../lib/iter.ts";
 import {
   magnitudeSquared,
   sub,
   makeVec3,
   key,
   type Vec3,
-} from "../../lib/linalg/vec3";
-import { createSolverWithLineArray } from "../../solution";
+} from "../../lib/linalg/vec3.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 /**
  * Parses the input into a list of Vec3, representing the position of

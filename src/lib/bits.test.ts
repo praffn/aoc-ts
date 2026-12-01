@@ -1,5 +1,5 @@
 import { describe, it } from "node:test";
-import { bitClear, bitGet, bitSet, bitToggle, popcount } from "./bits";
+import { bitClear, bitGet, bitSet, bitToggle, popcount } from "./bits.ts";
 
 describe("lib/bits", () => {
   describe("bitSet", () => {

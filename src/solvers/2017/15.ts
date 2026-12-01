@@ -1,4 +1,4 @@
-import { createSolverWithLineArray } from "../../solution";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 const D = 2147483647;
 function* generator(seed: number, factor: number, multiple = 1) {

@@ -1,6 +1,6 @@
 import test from "node:test";
-import { createLineReaderFromString } from "../../line-reader";
-import solver from "./13";
+import { createLineReaderFromString } from "../../line-reader.ts";
+import solver from "./13.ts";
 
 test("2015.13", async (t) => {
   const input = `Alice would gain 54 happiness units by sitting next to Bob.

@@ -1,5 +1,5 @@
-import { range } from "../../lib/iter";
-import { createSolver } from "../../solution";
+import { range } from "../../lib/iter.ts";
+import { createSolver } from "../../solution.ts";
 
 export default createSolver(async (input) => {
   let maxID = -1;

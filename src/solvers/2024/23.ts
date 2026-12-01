@@ -1,6 +1,6 @@
-import { combinations } from "../../lib/iter";
-import { intersection } from "../../lib/sets";
-import { createSolver } from "../../solution";
+import { combinations } from "../../lib/iter.ts";
+import { intersection } from "../../lib/sets.ts";
+import { createSolver } from "../../solution.ts";
 
 class UndirectedGraph {
   #adj = new Map<string, Set<string>>();

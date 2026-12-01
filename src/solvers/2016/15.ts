@@ -1,5 +1,5 @@
-import { numericProduct } from "../../lib/iter";
-import { createSolver } from "../../solution";
+import { numericProduct } from "../../lib/iter.ts";
+import { createSolver } from "../../solution.ts";
 
 type Disc = {
   positions: number;

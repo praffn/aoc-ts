@@ -41,7 +41,7 @@ In `/src/lib` you will find common utility functions I've used to solve multiple
 
 ## CLI
 
-To run a specific day of a specific year with some input you can use the CLI. The main entry point is `main.tsx`. A helper shell-script `aoc` is available in the root`. You run the CLI with the following flags:
+To run a specific day of a specific year with some input you can use the CLI. The main entry point is `src/main.ts`. A helper shell-script `aoc` is available in the root`. You run the CLI with the following flags:
 
 - `--year, -y <year>`
 

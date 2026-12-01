@@ -1,7 +1,7 @@
-import { Grid2D } from "../../lib/grid/grid2d";
-import { permutations } from "../../lib/iter";
-import { key, makeVec2 } from "../../lib/linalg/vec2";
-import { createSolverWithLineArray } from "../../solution";
+import { Grid2D } from "../../lib/grid/grid2d.ts";
+import { permutations } from "../../lib/iter.ts";
+import { key, makeVec2 } from "../../lib/linalg/vec2.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 interface Node {
   x: number;

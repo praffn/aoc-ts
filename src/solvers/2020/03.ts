@@ -1,5 +1,5 @@
-import { numericProduct } from "../../lib/iter";
-import { createSolverWithLineArray } from "../../solution";
+import { numericProduct } from "../../lib/iter.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 /**
  * Returns the number of trees encountered when traversing the map

@@ -1,5 +1,5 @@
-import { enumerate } from "../../lib/iter";
-import { createSolverWithLineArray } from "../../solution";
+import { enumerate } from "../../lib/iter.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 /**
  * Parses the instructions into a list of numbers.

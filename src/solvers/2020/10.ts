@@ -1,5 +1,5 @@
-import { slidingWindow } from "../../lib/iter";
-import { createSolverWithNumberArray } from "../../solution";
+import { slidingWindow } from "../../lib/iter.ts";
+import { createSolverWithNumberArray } from "../../solution.ts";
 
 /**
  * Returns the number of ways you can arrange the adapters from the given index.

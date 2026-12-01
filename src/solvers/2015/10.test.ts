@@ -1,5 +1,5 @@
 import test from "node:test";
-import { lookAndSay } from "./10";
+import { lookAndSay } from "./10.ts";
 
 test("2015.10", async (t) => {
   const tests = [

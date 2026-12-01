@@ -1,5 +1,5 @@
-import { chunkWhile, count } from "../../lib/iter";
-import { createSolverWithLineArray } from "../../solution";
+import { chunkWhile, count } from "../../lib/iter.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 export default createSolverWithLineArray(async (input) => {
   let anyAnswers = 0;

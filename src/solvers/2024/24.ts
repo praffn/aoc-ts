@@ -1,4 +1,4 @@
-import { createSolverWithLineArray } from "../../solution";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 const connectionRe = /([^\s]+)\s([^\s]+)\s([^\s]+)\s->\s([^\s]+)/;
 

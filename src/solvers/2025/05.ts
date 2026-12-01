@@ -1,6 +1,6 @@
-import { sum } from "../../lib/iter";
-import { Range } from "../../lib/range";
-import { createSolverWithString } from "../../solution";
+import { sum } from "../../lib/iter.ts";
+import { Range } from "../../lib/range.ts";
+import { createSolverWithString } from "../../solution.ts";
 
 /**
  * Returns a tuple consisting of:

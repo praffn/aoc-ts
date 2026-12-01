@@ -1,7 +1,7 @@
-import { StructuralMap } from "../../lib/collections/structural-map";
-import { cartesianRange, sum } from "../../lib/iter";
-import { key, makeVec2, type Vec2 } from "../../lib/linalg/vec2";
-import { createSolverWithLineArray } from "../../solution";
+import { StructuralMap } from "../../lib/collections/structural-map.ts";
+import { cartesianRange, sum } from "../../lib/iter.ts";
+import { key, makeVec2, type Vec2 } from "../../lib/linalg/vec2.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 function isSymbol(c: string): boolean {
   return c !== "." && !(c >= "0" && c <= "9");

@@ -1,5 +1,5 @@
-import { Array2D } from "../../lib/collections/array2d";
-import { createSolverWithLineArray } from "../../solution";
+import { Array2D } from "../../lib/collections/array2d.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 class OctopusGrid {
   #grid: Array2D<number>;

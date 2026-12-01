@@ -1,6 +1,6 @@
-import { Grid2D } from "../../lib/grid/grid2d";
-import { add, makeVec2, type Vec2 } from "../../lib/linalg/vec2";
-import { createSolver, createSolverWithLineArray } from "../../solution";
+import { Grid2D } from "../../lib/grid/grid2d.ts";
+import { add, makeVec2, type Vec2 } from "../../lib/linalg/vec2.ts";
+import { createSolver, createSolverWithLineArray } from "../../solution.ts";
 
 const WALL = "#";
 const BOX = "O";

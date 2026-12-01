@@ -1,4 +1,4 @@
-import { createSolverWithLineArray } from "../../solution";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 function parse(input: Array<string>): Array<[string, number]> {
   return input.map((line) => {

@@ -1,5 +1,5 @@
 import { describe, it } from "node:test";
-import { UndirectedGraph } from "./undirected-graph";
+import { UndirectedGraph } from "./undirected-graph.ts";
 
 describe("UndirectedGraph", () => {
   describe("constructor", () => {

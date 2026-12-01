@@ -1,5 +1,5 @@
-import { mod } from "../../lib/math/math";
-import { createSolverWithLineArray } from "../../solution";
+import { mod } from "../../lib/math/math.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 function parseRotation(line: string) {
   const direction = line[0];

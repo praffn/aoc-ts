@@ -1,5 +1,5 @@
-import { Queue } from "../../lib/collections/queue";
-import { StructuralMap } from "../../lib/collections/structural-map";
+import { Queue } from "../../lib/collections/queue.ts";
+import { StructuralMap } from "../../lib/collections/structural-map.ts";
 import {
   add,
   cardinalDirections,
@@ -8,8 +8,8 @@ import {
   makeVec2,
   zero,
   type Vec2,
-} from "../../lib/linalg/vec2";
-import { createSolverWithLineArray } from "../../solution";
+} from "../../lib/linalg/vec2.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 /**
  * Parses the input into a map of positions to heights, and returns the start

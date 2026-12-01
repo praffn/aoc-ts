@@ -1,6 +1,6 @@
 import test from "node:test";
-import { createLineReaderFromString } from "../../line-reader";
-import solver from "./16";
+import { createLineReaderFromString } from "../../line-reader.ts";
+import solver from "./16.ts";
 
 test("2022.16", async (t) => {
   const input = `Valve AA has flow rate=0; tunnels lead to valves DD, II, BB

@@ -1,4 +1,4 @@
-import { createSolverWithString } from "../../solution";
+import { createSolverWithString } from "../../solution.ts";
 
 function dance(programs: string, instructions: Array<string>) {
   for (const move of instructions) {

@@ -1,5 +1,5 @@
-import { getOrRun } from "../../lib/dicts";
-import { createSolver } from "../../solution";
+import { getOrRun } from "../../lib/dicts.ts";
+import { createSolver } from "../../solution.ts";
 
 interface Receiver {
   receive(value: number): void;

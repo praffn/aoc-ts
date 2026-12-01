@@ -1,5 +1,5 @@
-import { DirectedGraph } from "../../lib/graph/directed-graph";
-import { createSolver } from "../../solution";
+import { DirectedGraph } from "../../lib/graph/directed-graph.ts";
+import { createSolver } from "../../solution.ts";
 
 /**
  * Returns the total number of bags that the given bag color contains.

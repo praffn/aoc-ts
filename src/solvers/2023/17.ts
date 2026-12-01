@@ -1,7 +1,7 @@
-import { Array2D } from "../../lib/collections/array2d";
-import { PriorityQueue } from "../../lib/collections/priority-queue";
-import { StructuralSet } from "../../lib/collections/structural-set";
-import { range, sum } from "../../lib/iter";
+import { Array2D } from "../../lib/collections/array2d.ts";
+import { PriorityQueue } from "../../lib/collections/priority-queue.ts";
+import { StructuralSet } from "../../lib/collections/structural-set.ts";
+import { range, sum } from "../../lib/iter.ts";
 import {
   add,
   directions,
@@ -11,8 +11,8 @@ import {
   scale,
   zero,
   type Vec2,
-} from "../../lib/linalg/vec2";
-import { createSolverWithLineArray } from "../../solution";
+} from "../../lib/linalg/vec2.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 function parse(input: Array<string>): Array2D<number> {
   return new Array2D(

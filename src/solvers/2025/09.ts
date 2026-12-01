@@ -1,6 +1,6 @@
-import { chain, combinations, slidingWindow } from "../../lib/iter";
-import { makeVec2, type Vec2 } from "../../lib/linalg/vec2";
-import { createSolverWithLineArray } from "../../solution";
+import { chain, combinations, slidingWindow } from "../../lib/iter.ts";
+import { makeVec2, type Vec2 } from "../../lib/linalg/vec2.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 /**
  * Parses the input into a list of red tiles. The order is preserved, as

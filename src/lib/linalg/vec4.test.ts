@@ -1,5 +1,5 @@
 import { describe, it } from "node:test";
-import { add, equals, makeVec4, sub } from "./vec4";
+import { add, equals, makeVec4, sub } from "./vec4.ts";
 
 describe("linalg/vec4", () => {
   describe("makeVec4", () => {

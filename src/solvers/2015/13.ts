@@ -1,5 +1,5 @@
-import { permute } from "../../lib/iter";
-import { createSolver } from "../../solution";
+import { permute } from "../../lib/iter.ts";
+import { createSolver } from "../../solution.ts";
 
 function parseLine(line: string): {
   person1: string;

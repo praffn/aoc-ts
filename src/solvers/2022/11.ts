@@ -1,5 +1,5 @@
-import { numericProduct, range } from "../../lib/iter";
-import { createSolverWithString } from "../../solution";
+import { numericProduct, range } from "../../lib/iter.ts";
+import { createSolverWithString } from "../../solution.ts";
 
 //#region Types & Parsing
 

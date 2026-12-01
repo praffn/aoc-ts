@@ -1,5 +1,5 @@
-import { Grid2D } from "../../lib/grid/grid2d";
-import { createSolver } from "../../solution";
+import { Grid2D } from "../../lib/grid/grid2d.ts";
+import { createSolver } from "../../solution.ts";
 
 // rotates an array by a given amount
 function rotate<T>(arr: Array<T>, by: number) {

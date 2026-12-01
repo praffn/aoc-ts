@@ -1,14 +1,14 @@
-import { StructuralSet } from "../../lib/collections/structural-set";
-import { range } from "../../lib/iter";
+import { StructuralSet } from "../../lib/collections/structural-set.ts";
+import { range } from "../../lib/iter.ts";
 import {
   add,
   generateAllDirectionalOffsets,
   key,
   makeVec4,
   type Vec4,
-} from "../../lib/linalg/vec4";
-import { generateAllDirectionalOffsets as generateAllDirectionalOffsets3D } from "../../lib/linalg/vec3";
-import { createSolverWithLineArray } from "../../solution";
+} from "../../lib/linalg/vec4.ts";
+import { generateAllDirectionalOffsets as generateAllDirectionalOffsets3D } from "../../lib/linalg/vec3.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 type CubeMap = {
   cubes: StructuralSet<Vec4>;

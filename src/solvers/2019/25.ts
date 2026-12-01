@@ -1,8 +1,8 @@
 import * as readline from "node:readline/promises";
-import { Queue } from "../../lib/collections/queue";
-import { powerSet } from "../../lib/iter";
-import { createSolverWithString } from "../../solution";
-import { HALT_TERMINATED, IntcodeCPU } from "./intcode";
+import { Queue } from "../../lib/collections/queue.ts";
+import { powerSet } from "../../lib/iter.ts";
+import { createSolverWithString } from "../../solution.ts";
+import { HALT_TERMINATED, IntcodeCPU } from "./intcode.ts";
 
 type Room = {
   name: string;

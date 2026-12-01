@@ -1,4 +1,4 @@
-import { createSolverWithLineArray } from "../../solution";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 type Vec2 = { x: number; y: number };
 type Keypad = Array<Array<string>>;

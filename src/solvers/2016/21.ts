@@ -1,4 +1,4 @@
-import { createSolverWithLineArray } from "../../solution";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 function swapPosition(password: Array<string>, x: number, y: number) {
   const temp = password[x];

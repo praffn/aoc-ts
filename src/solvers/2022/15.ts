@@ -1,6 +1,6 @@
-import { StructuralMap } from "../../lib/collections/structural-map";
-import { key, makeVec2, manhattan, type Vec2 } from "../../lib/linalg/vec2";
-import { createSolverWithLineArray } from "../../solution";
+import { StructuralMap } from "../../lib/collections/structural-map.ts";
+import { key, makeVec2, manhattan, type Vec2 } from "../../lib/linalg/vec2.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 // Thanks to i_have_no_biscuits for the heavy optimization ideas for the second
 // part of this puzzle!

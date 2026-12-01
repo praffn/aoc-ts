@@ -1,6 +1,6 @@
 import test from "node:test";
-import { createLineReaderFromString } from "../../line-reader";
-import solver from "./15";
+import { createLineReaderFromString } from "../../line-reader.ts";
+import solver from "./15.ts";
 
 test("2022.15", async (t) => {
   const input = `Sensor at x=2, y=18: closest beacon is at x=-2, y=15

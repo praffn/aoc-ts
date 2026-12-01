@@ -1,4 +1,4 @@
-import { createSolverWithNumberArray } from "../../solution";
+import { createSolverWithNumberArray } from "../../solution.ts";
 
 /**
  * Returns true if the number at the given index is a valid number

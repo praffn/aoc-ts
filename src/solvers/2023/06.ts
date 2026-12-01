@@ -1,5 +1,5 @@
-import { numericProduct, zip } from "../../lib/iter";
-import { createSolverWithLineArray } from "../../solution";
+import { numericProduct, zip } from "../../lib/iter.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 type Entry = {
   time: number;

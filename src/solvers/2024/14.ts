@@ -1,7 +1,7 @@
-import { numericProduct } from "../../lib/iter";
-import { makeVec2, type Vec2 } from "../../lib/linalg/vec2";
-import { mod } from "../../lib/math/math";
-import { createSolver } from "../../solution";
+import { numericProduct } from "../../lib/iter.ts";
+import { makeVec2, type Vec2 } from "../../lib/linalg/vec2.ts";
+import { mod } from "../../lib/math/math.ts";
+import { createSolver } from "../../solution.ts";
 
 interface Robot {
   position: Vec2;

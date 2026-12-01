@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
-import { StructuralMap } from "./structural-map";
-import { key, makeVec2, type Vec2 } from "../linalg/vec2";
+import { StructuralMap } from "./structural-map.ts";
+import { key, makeVec2, type Vec2 } from "../linalg/vec2.ts";
 
 describe("StructuralMap", () => {
   describe("set", () => {

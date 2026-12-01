@@ -1,7 +1,7 @@
-import { StructuralMap } from "../../lib/collections/structural-map";
-import { count } from "../../lib/iter";
-import { key, makeVec2, sub, type Vec2 } from "../../lib/linalg/vec2";
-import { createSolverWithLineArray } from "../../solution";
+import { StructuralMap } from "../../lib/collections/structural-map.ts";
+import { count } from "../../lib/iter.ts";
+import { key, makeVec2, sub, type Vec2 } from "../../lib/linalg/vec2.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 type LineSegment = {
   p: Vec2;

@@ -1,4 +1,4 @@
-import { createSolverWithLineArray } from "../../solution";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 function increment<T>(map: Map<T, number>, key: T) {
   map.set(key, (map.get(key) || 0) + 1);

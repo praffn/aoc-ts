@@ -1,5 +1,5 @@
-import { product } from "../../lib/iter";
-import { createSolverWithLineArray } from "../../solution";
+import { product } from "../../lib/iter.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 interface Item {
   cost: number;

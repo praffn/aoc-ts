@@ -1,5 +1,5 @@
 import { describe, it } from "node:test";
-import { Grid2D } from "./grid2d";
+import { Grid2D } from "./grid2d.ts";
 
 describe("Grid2D", () => {
   describe("constructor", () => {

@@ -1,7 +1,7 @@
 import test from "node:test";
-import { countStringLength } from "./08";
-import { createLineReaderFromString } from "../../line-reader";
-import solver from "./08";
+import { countStringLength } from "./08.ts";
+import { createLineReaderFromString } from "../../line-reader.ts";
+import solver from "./08.ts";
 
 test("2015.08", async (t) => {
   const input = `""

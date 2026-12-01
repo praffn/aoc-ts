@@ -1,4 +1,4 @@
-import { createSolver, createSolverWithLineArray } from "../../solution";
+import { createSolver, createSolverWithLineArray } from "../../solution.ts";
 
 function* indicesOf(str: string, subString: string): Generator<number> {
   let i = 0;

@@ -1,4 +1,4 @@
-import { createSolverWithString } from "../../solution";
+import { createSolverWithString } from "../../solution.ts";
 
 function redstribute(banks: Array<number>): [number, number] {
   const seen = new Map<string, number>();

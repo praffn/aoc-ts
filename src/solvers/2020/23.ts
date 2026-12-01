@@ -1,4 +1,4 @@
-import { createSolverWithString } from "../../solution";
+import { createSolverWithString } from "../../solution.ts";
 
 /*
  * This solution is build on the idea of 1-based arrays where the indices

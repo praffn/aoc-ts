@@ -1,15 +1,15 @@
-import { StructuralMap } from "../../lib/collections/structural-map";
-import { StructuralSet } from "../../lib/collections/structural-set";
-import { range } from "../../lib/iter";
+import { StructuralMap } from "../../lib/collections/structural-map.ts";
+import { StructuralSet } from "../../lib/collections/structural-set.ts";
+import { range } from "../../lib/iter.ts";
 import {
   add,
   directions,
   key,
   makeVec2,
   type Vec2,
-} from "../../lib/linalg/vec2";
-import { divmod } from "../../lib/math/math";
-import { createSolverWithString } from "../../solution";
+} from "../../lib/linalg/vec2.ts";
+import { divmod } from "../../lib/math/math.ts";
+import { createSolverWithString } from "../../solution.ts";
 
 // Thanks to 4HbQ for the inspiration
 // https://www.reddit.com/r/adventofcode/comments/znykq2/comment/j0kdnnj

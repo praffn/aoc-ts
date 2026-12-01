@@ -1,5 +1,5 @@
-import { isMonotonic } from "../../lib/iter";
-import { createSolver } from "../../solution";
+import { isMonotonic } from "../../lib/iter.ts";
+import { createSolver } from "../../solution.ts";
 
 function interdifference(ns: Array<number>): Array<number> {
   const diffs = [];

@@ -1,5 +1,5 @@
-import { StructuralSet } from "../../lib/collections/structural-set";
-import { sum } from "../../lib/iter";
+import { StructuralSet } from "../../lib/collections/structural-set.ts";
+import { sum } from "../../lib/iter.ts";
 import {
   add,
   directions,
@@ -7,9 +7,9 @@ import {
   makeVec2,
   zero,
   type Vec2,
-} from "../../lib/linalg/vec2";
-import { createSolverWithString } from "../../solution";
-import { IntcodeCPU } from "./intcode";
+} from "../../lib/linalg/vec2.ts";
+import { createSolverWithString } from "../../solution.ts";
+import { IntcodeCPU } from "./intcode.ts";
 
 const ROBOT_SYMBOL: Record<string, Vec2> = {
   "^": directions.north,

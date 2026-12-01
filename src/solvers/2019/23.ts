@@ -1,6 +1,6 @@
-import { Queue } from "../../lib/collections/queue";
-import { createSolverWithString } from "../../solution";
-import { IntcodeCPU } from "./intcode";
+import { Queue } from "../../lib/collections/queue.ts";
+import { createSolverWithString } from "../../solution.ts";
+import { IntcodeCPU } from "./intcode.ts";
 
 type NIC = {
   cpu: IntcodeCPU;

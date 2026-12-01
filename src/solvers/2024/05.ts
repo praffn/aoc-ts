@@ -1,5 +1,5 @@
-import { DirectedGraph } from "../../lib/graph/directed-graph";
-import { createSolverWithLineArray } from "../../solution";
+import { DirectedGraph } from "../../lib/graph/directed-graph.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 function isInCorrectOrder(
   production: Array<number>,

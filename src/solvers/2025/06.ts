@@ -1,5 +1,5 @@
-import { maxBy, numericProduct, slidingWindow, sum, zip } from "../../lib/iter";
-import { createSolverWithLineArray } from "../../solution";
+import { maxBy, numericProduct, slidingWindow, sum, zip } from "../../lib/iter.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 interface Problem {
   op: "+" | "*";

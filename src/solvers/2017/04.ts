@@ -1,5 +1,5 @@
-import { permutations } from "../../lib/iter";
-import { createSolver } from "../../solution";
+import { permutations } from "../../lib/iter.ts";
+import { createSolver } from "../../solution.ts";
 
 function isValidPassphrase(passphrase: string, noAnagrams = false) {
   const seen = new Set<string>();

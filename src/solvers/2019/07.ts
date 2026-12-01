@@ -1,6 +1,6 @@
-import { permutations } from "../../lib/iter";
-import { createSolverWithString } from "../../solution";
-import { HALT_WAITING, IntcodeCPU, makeMemory, type Memory } from "./intcode";
+import { permutations } from "../../lib/iter.ts";
+import { createSolverWithString } from "../../solution.ts";
+import { HALT_WAITING, IntcodeCPU, makeMemory, type Memory } from "./intcode.ts";
 
 function solveFirst(memory: Memory) {
   const cpu = new IntcodeCPU(memory);

@@ -1,5 +1,5 @@
-import { range, sum } from "../../lib/iter";
-import { createSolverWithString } from "../../solution";
+import { range, sum } from "../../lib/iter.ts";
+import { createSolverWithString } from "../../solution.ts";
 
 const BASE_PATTERN = [0, 1, 0, -1];
 function phase(signal: Array<number>) {

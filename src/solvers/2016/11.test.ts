@@ -1,6 +1,6 @@
 import test from "node:test";
-import { createLineReaderFromString } from "../../line-reader";
-import solver from "./11";
+import { createLineReaderFromString } from "../../line-reader.ts";
+import solver from "./11.ts";
 
 test("2016.11", async (t) => {
   const input = `The first floor contains a thulium generator, a thulium-compatible microchip, a plutonium generator, and a strontium generator.

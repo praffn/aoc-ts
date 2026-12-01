@@ -1,5 +1,5 @@
 import test from "node:test";
-import { isNiceString, isNiceStringStrict } from "./05";
+import { isNiceString, isNiceStringStrict } from "./05.ts";
 
 test("2015.05", async (t) => {
   const niceStringCandidates = [

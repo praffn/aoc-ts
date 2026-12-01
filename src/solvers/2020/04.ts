@@ -1,5 +1,5 @@
-import { chunkWhile } from "../../lib/iter";
-import { createSolverWithLineArray } from "../../solution";
+import { chunkWhile } from "../../lib/iter.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 type CandidatePassport = Record<string, string | undefined>;
 

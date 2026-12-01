@@ -1,5 +1,5 @@
-import { range, sum } from "../../lib/iter";
-import { createSolverWithString } from "../../solution";
+import { range, sum } from "../../lib/iter.ts";
+import { createSolverWithString } from "../../solution.ts";
 
 function step(fish: Array<number>): Array<number> {
   const newFish = new Array(9).fill(0);

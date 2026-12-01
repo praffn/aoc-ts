@@ -1,5 +1,5 @@
 import { describe, it } from "node:test";
-import { PriorityQueue } from "./priority-queue";
+import { PriorityQueue } from "./priority-queue.ts";
 
 describe("PriorityQueue", () => {
   describe("dequeue", () => {

@@ -5,8 +5,8 @@ import {
   makeVec2,
   manhattan,
   type Vec2,
-} from "../../lib/linalg/vec2";
-import { createSolverWithLineArray } from "../../solution";
+} from "../../lib/linalg/vec2.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 const DIRECTIONS: Record<string, Vec2> = {
   U: directions.north,

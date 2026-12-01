@@ -1,6 +1,6 @@
 import test from "node:test";
-import { createLineReaderFromString } from "../../line-reader";
-import solver from "./21";
+import { createLineReaderFromString } from "../../line-reader.ts";
+import solver from "./21.ts";
 
 test("2020.21", async (t) => {
   const input = `mxmxvkd kfcds sqjhc nhms (contains dairy, fish)

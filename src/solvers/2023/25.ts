@@ -1,6 +1,6 @@
-import { UndirectedGraph } from "../../lib/graph/undirected-graph";
-import { maxBy, sum } from "../../lib/iter";
-import { createSolverWithLineArray } from "../../solution";
+import { UndirectedGraph } from "../../lib/graph/undirected-graph.ts";
+import { maxBy, sum } from "../../lib/iter.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 function parse(input: Array<string>): UndirectedGraph<string> {
   const graph = new UndirectedGraph<string>();

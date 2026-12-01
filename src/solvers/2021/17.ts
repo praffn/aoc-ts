@@ -1,6 +1,6 @@
-import { cartesianRange } from "../../lib/iter";
-import { add, makeVec2, zero, type Vec2 } from "../../lib/linalg/vec2";
-import { createSolverWithString } from "../../solution";
+import { cartesianRange } from "../../lib/iter.ts";
+import { add, makeVec2, zero, type Vec2 } from "../../lib/linalg/vec2.ts";
+import { createSolverWithString } from "../../solution.ts";
 
 type BoundingBox = {
   min: Vec2;

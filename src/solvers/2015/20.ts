@@ -1,5 +1,5 @@
-import { divisors } from "../../lib/iter";
-import { createSolverWithString } from "../../solution";
+import { divisors } from "../../lib/iter.ts";
+import { createSolverWithString } from "../../solution.ts";
 
 function calculatePresentsAtHousePart(housenumber: number): [number, number] {
   let presents1 = 0;

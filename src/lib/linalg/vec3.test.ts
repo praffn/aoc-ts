@@ -11,7 +11,7 @@ import {
   clamp,
   min,
   max,
-} from "./vec3";
+} from "./vec3.ts";
 
 describe("linalg/vec3", () => {
   describe("makeVec3", () => {

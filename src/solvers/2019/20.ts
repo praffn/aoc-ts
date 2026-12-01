@@ -1,6 +1,6 @@
-import { PriorityQueue } from "../../lib/collections/priority-queue";
-import { StructuralMap } from "../../lib/collections/structural-map";
-import { StructuralSet } from "../../lib/collections/structural-set";
+import { PriorityQueue } from "../../lib/collections/priority-queue.ts";
+import { StructuralMap } from "../../lib/collections/structural-map.ts";
+import { StructuralSet } from "../../lib/collections/structural-set.ts";
 import {
   add,
   cardinalDirections,
@@ -9,8 +9,8 @@ import {
   makeVec2,
   zero,
   type Vec2,
-} from "../../lib/linalg/vec2";
-import { createSolverWithLineArray } from "../../solution";
+} from "../../lib/linalg/vec2.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 // Heavily optimized and inspired by Sophiebits
 // https://github.com/sophiebits/adventofcode/blob/master/2019/day20fast.py

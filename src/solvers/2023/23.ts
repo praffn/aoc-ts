@@ -1,7 +1,7 @@
-import { Array2D } from "../../lib/collections/array2d";
-import { Deque } from "../../lib/collections/deque";
-import { StructuralMap } from "../../lib/collections/structural-map";
-import { count } from "../../lib/iter";
+import { Array2D } from "../../lib/collections/array2d.ts";
+import { Deque } from "../../lib/collections/deque.ts";
+import { StructuralMap } from "../../lib/collections/structural-map.ts";
+import { count } from "../../lib/iter.ts";
 import {
   add,
   cardinalDirections,
@@ -10,8 +10,8 @@ import {
   key,
   makeVec2,
   type Vec2,
-} from "../../lib/linalg/vec2";
-import { createSolverWithLineArray } from "../../solution";
+} from "../../lib/linalg/vec2.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 // Big thanks to @coffee_after_sport
 // My initial naive DFS implementation worked for part 1, but was simply too

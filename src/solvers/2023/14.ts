@@ -1,6 +1,6 @@
-import { Array2D } from "../../lib/collections/array2d";
-import { range } from "../../lib/iter";
-import { createSolverWithLineArray } from "../../solution";
+import { Array2D } from "../../lib/collections/array2d.ts";
+import { range } from "../../lib/iter.ts";
+import { createSolverWithLineArray } from "../../solution.ts";
 
 type Cell = "O" | "X" | ".";
 type Platform = Array2D<Cell>;

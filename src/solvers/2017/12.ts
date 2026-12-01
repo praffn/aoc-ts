@@ -1,5 +1,5 @@
-import { UndirectedGraph } from "../../lib/graph/undirected-graph";
-import { createSolver } from "../../solution";
+import { UndirectedGraph } from "../../lib/graph/undirected-graph.ts";
+import { createSolver } from "../../solution.ts";
 
 export default createSolver(async (input) => {
   const graph = new UndirectedGraph<string>();

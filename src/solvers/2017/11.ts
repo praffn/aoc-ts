@@ -1,5 +1,5 @@
-import { add, makeVec3, type Vec3 } from "../../lib/linalg/vec3";
-import { createSolverWithString } from "../../solution";
+import { add, makeVec3, type Vec3 } from "../../lib/linalg/vec3.ts";
+import { createSolverWithString } from "../../solution.ts";
 
 // Huge thanks to Red Blob Games: https://www.redblobgames.com/grids/hexagons/
 
