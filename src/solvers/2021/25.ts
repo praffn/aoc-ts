@@ -2,15 +2,16 @@ import { StructuralSet } from "../../lib/collections/structural-set.ts";
 import {
   add,
   directions,
-  key,
   makeVec2,
   mod,
   type Vec2,
 } from "../../lib/linalg/vec2.ts";
+import { radixKey } from "../../lib/radix-key.ts";
 import { createSolverWithLineArray } from "../../solution.ts";
 
 type Seafloor = {
   dimensions: Vec2;
+  key: (v: Vec2) => number;
   eastHerd: StructuralSet<Vec2>;
   southHerd: StructuralSet<Vec2>;
 };
@@ -20,6 +21,9 @@ function parse(input: Array<string>): Seafloor {
   const width = input[0].length;
 
   const dimensions = makeVec2(width, height);
+  // Positions wrap around the grid, so they always fit its dimensions
+  const posKey = radixKey(width, height);
+  const key = (v: Vec2) => posKey.encode(v.x, v.y);
 
   const eastHerd = new StructuralSet(key);
   const southHerd = new StructuralSet(key);
@@ -34,7 +38,7 @@ function parse(input: Array<string>): Seafloor {
     }
   }
 
-  return { dimensions, eastHerd, southHerd };
+  return { dimensions, key, eastHerd, southHerd };
 }
 
 /**
@@ -52,8 +56,8 @@ function isBlocked(pos: Vec2, ...herds: Array<StructuralSet<Vec2>>): boolean {
 function step(
   seafloor: Seafloor
 ): [newSeafloor: Seafloor, stoppedMoving: boolean] {
-  const newEastHerd = new StructuralSet(key);
-  const newSouthHerd = new StructuralSet(key);
+  const newEastHerd = new StructuralSet(seafloor.key);
+  const newSouthHerd = new StructuralSet(seafloor.key);
   let totalMoves = 0;
 
   for (const pos of seafloor.eastHerd) {
@@ -80,6 +84,7 @@ function step(
   return [
     {
       dimensions: seafloor.dimensions,
+      key: seafloor.key,
       eastHerd: newEastHerd,
       southHerd: newSouthHerd,
     },

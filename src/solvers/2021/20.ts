@@ -1,7 +1,14 @@
 import { StructuralSet } from "../../lib/collections/structural-set.ts";
 import { minMax, range } from "../../lib/iter.ts";
-import { key, makeVec2, type Vec2 } from "../../lib/linalg/vec2.ts";
+import { makeVec2, type Vec2 } from "../../lib/linalg/vec2.ts";
+import { radixKey } from "../../lib/radix-key.ts";
 import { createSolverWithString } from "../../solution.ts";
+
+// 50 steps grow the image by 2 on each side per step (100 total), plus the
+// kernel's reach of 1. These bounds leave ample room; encode throws if exceeded.
+const B = 10_000;
+const pixelKey = radixKey([-B, B], [-B, B]);
+const key = (v: Vec2) => pixelKey.encode(v.x, v.y);
 
 type Algorithm = Array<boolean>;
 

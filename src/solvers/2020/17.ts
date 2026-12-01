@@ -3,12 +3,18 @@ import { range } from "../../lib/iter.ts";
 import {
   add,
   generateAllDirectionalOffsets,
-  key,
   makeVec4,
   type Vec4,
 } from "../../lib/linalg/vec4.ts";
 import { generateAllDirectionalOffsets as generateAllDirectionalOffsets3D } from "../../lib/linalg/vec3.ts";
+import { radixKey } from "../../lib/radix-key.ts";
 import { createSolverWithLineArray } from "../../solution.ts";
+
+// Six steps grow the region by one cell per step on every side, so these
+// bounds cover any input up to 80x80. encode throws if they are exceeded.
+const B = 100;
+const cubeKey = radixKey([-B, B], [-B, B], [-B, B], [-B, B]);
+const key = (v: Vec4) => cubeKey.encode(v.x, v.y, v.z, v.w);
 
 type CubeMap = {
   cubes: StructuralSet<Vec4>;

@@ -1,75 +1,68 @@
+import { radixKey, type RadixKey } from "../../lib/radix-key.ts";
 import { createSolverWithLineArray } from "../../solution.ts";
 
 type Grid = Array<Array<string>>;
 
-type Vec2 = { x: number; y: number };
+// Clockwise from north, so turning right is (dir + 1) % 4
+const DX = [0, 1, 0, -1];
+const DY = [-1, 0, 1, 0];
 
-function isOutOfBounds(position: Vec2, width: number, height: number) {
-  return (
-    position.x < 0 ||
-    position.x >= width ||
-    position.y < 0 ||
-    position.y >= height
-  );
-}
+type CellKey = RadixKey<[number, number]>;
+type StateKey = RadixKey<[number, number, 4]>;
 
-function turnRight(direction: Vec2): Vec2 {
-  return { x: -direction.y, y: direction.x };
-}
+// patrol walks the guard from start until it leaves the grid or repeats a
+// (position, direction) state. Returns the cells visited, in first-visit
+// order, and whether a cycle was found.
+function patrol(
+  grid: Grid,
+  startX: number,
+  startY: number,
+  cellKey: CellKey,
+  stateKey: StateKey
+): [visited: Array<number>, cyclic: boolean] {
+  const seenStates = new Uint8Array(stateKey.size);
+  const seenCells = new Uint8Array(cellKey.size);
+  const visited: Array<number> = [];
 
-function move(position: Vec2, direction: Vec2): Vec2 {
-  return { x: position.x + direction.x, y: position.y + direction.y };
-}
-
-// patrol will walk the grid at the given position until out of bounds or a cycle occurs
-// it will return a tuple of the set of all visited cells and a boolean indicating if a cycle was found
-function patrol(grid: Grid, start: Vec2): [Iterable<string>, boolean] {
-  const height = grid.length;
-  const width = grid[0].length;
-  let guardPosition: Vec2 = start;
-  let guardDirection: Vec2 = { x: 0, y: -1 };
-
-  const visited = new Map<string, Set<string>>();
-
-  let cyclic = false;
+  let x = startX;
+  let y = startY;
+  let dir = 0;
 
   while (true) {
-    const coords = `${guardPosition.x},${guardPosition.y}`;
-    const dirCoords = `${guardDirection.x},${guardDirection.y}`;
-    const directions = visited.get(coords) || new Set<string>();
+    const state = stateKey.encode(x, y, dir);
+    if (seenStates[state]) {
+      return [visited, true];
+    }
+    seenStates[state] = 1;
 
-    if (directions.has(dirCoords)) {
-      cyclic = true;
-      break;
+    const cell = cellKey.encode(x, y);
+    if (!seenCells[cell]) {
+      seenCells[cell] = 1;
+      visited.push(cell);
     }
 
-    directions.add(`${guardDirection.x},${guardDirection.y}`);
-    visited.set(coords, directions);
+    const nx = x + DX[dir];
+    const ny = y + DY[dir];
 
-    let newPosition = move(guardPosition, guardDirection);
-
-    if (isOutOfBounds(newPosition, width, height)) {
-      break;
+    if (!cellKey.contains(nx, ny)) {
+      return [visited, false];
     }
 
-    const nextCell = grid[newPosition.y][newPosition.x];
-
-    if (nextCell === "#") {
-      guardDirection = turnRight(guardDirection);
+    if (grid[ny][nx] === "#") {
+      dir = (dir + 1) % 4;
       continue;
     }
 
-    guardPosition = newPosition;
+    x = nx;
+    y = ny;
   }
-
-  return [visited.keys(), cyclic];
 }
 
-function findStartPosition(grid: Grid): Vec2 {
+function findStartPosition(grid: Grid): [number, number] {
   for (let y = 0; y < grid.length; y++) {
     for (let x = 0; x < grid[y].length; x++) {
       if (grid[y][x] === "^") {
-        return { x, y };
+        return [x, y];
       }
     }
   }
@@ -77,43 +70,33 @@ function findStartPosition(grid: Grid): Vec2 {
   throw new Error("No start position found -- this should not happen");
 }
 
-function findObstaclesInPathCausingCycles(
-  grid: Grid,
-  startPosition: Vec2,
-  path: Iterable<string>
-): Set<string> {
-  const obstaclesCausingCycles = new Set<string>();
-  for (const coords of path) {
-    const [x, y] = coords.split(",").map(Number);
+export default createSolverWithLineArray(async (input) => {
+  const grid = input.map((line) => line.split(""));
+  const width = grid[0].length;
+  const height = grid.length;
+
+  const cellKey = radixKey(width, height);
+  const stateKey = radixKey(width, height, 4);
+
+  const [startX, startY] = findStartPosition(grid);
+  const [path] = patrol(grid, startX, startY, cellKey, stateKey);
+
+  // An obstacle can only change the route if it is placed on the original
+  // path, and never on the start position (the first visited cell)
+  let cycles = 0;
+  for (const cell of path.slice(1)) {
+    const [x, y] = cellKey.decode(cell);
     grid[y][x] = "#";
-    const [, cyclic] = patrol(grid, startPosition);
+    const [, cyclic] = patrol(grid, startX, startY, cellKey, stateKey);
     grid[y][x] = ".";
 
     if (cyclic) {
-      obstaclesCausingCycles.add(`${x},${y}`);
+      cycles++;
     }
   }
 
-  return obstaclesCausingCycles;
-}
-
-export default createSolverWithLineArray(async (input) => {
-  const map = input.map((line) => line.split(""));
-
-  const startPosition = findStartPosition(map);
-  const [firstVisited] = patrol(map, startPosition);
-
-  const allVisitedCoordinates = Array.from(firstVisited);
-  const pathWithoutStartPosition = allVisitedCoordinates.slice(1);
-
-  const obstaclesCausingCycles = findObstaclesInPathCausingCycles(
-    map,
-    startPosition,
-    pathWithoutStartPosition
-  );
-
   return {
-    first: allVisitedCoordinates.length,
-    second: obstaclesCausingCycles.size,
+    first: path.length,
+    second: cycles,
   };
 });
