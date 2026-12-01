@@ -25,14 +25,25 @@ export function lcm(a: number, b: number) {
   return (b / gcd(b, a)) * a;
 }
 
+/**
+ * Returns the modular multiplicative inverse of `a` modulo `m`,
+ * or -1 if it does not exist. Uses the extended Euclidean algorithm.
+ */
 export function invmod(a: number, m: number): number {
-  a = mod(a, m);
-  for (let x = 1; x < m; x++) {
-    if (mod(a * x, m) === 1) {
-      return x;
-    }
+  if (m <= 1) {
+    return -1;
   }
-  return -1;
+
+  let [oldR, r] = [mod(a, m), m];
+  let [oldS, s] = [1, 0];
+
+  while (r !== 0) {
+    const q = Math.floor(oldR / r);
+    [oldR, r] = [r, oldR - q * r];
+    [oldS, s] = [s, oldS - q * s];
+  }
+
+  return oldR === 1 ? mod(oldS, m) : -1;
 }
 
 // Largest modulus where (mod - 1) ** 2 still fits in a float64 exactly

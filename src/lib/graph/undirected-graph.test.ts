@@ -179,6 +179,25 @@ describe("UndirectedGraph", () => {
     });
   });
 
+  describe("breadthFirstSearch", () => {
+    it("should visit vertices level by level, each once", (t) => {
+      // a - b - d
+      // |   |
+      // c --+   e (disconnected)
+      const graph = new UndirectedGraph<string>();
+      graph.addEdge("a", "b");
+      graph.addEdge("a", "c");
+      graph.addEdge("b", "c");
+      graph.addEdge("b", "d");
+      graph.addVertex("e");
+
+      const order: Array<string> = [];
+      graph.breadthFirstSearch("a", (vertex) => order.push(vertex));
+
+      t.assert.deepEqual(order, ["a", "b", "c", "d"]);
+    });
+  });
+
   describe("connectedComponents", () => {
     it("should return the connected components of the graph", (t) => {
       const graph = new UndirectedGraph<string>();

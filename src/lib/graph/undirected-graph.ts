@@ -192,8 +192,9 @@ export class UndirectedGraph<V> {
     const queue: V[] = [start];
     const visited = new Set<V | string>();
 
-    while (queue.length > 0) {
-      const vertex = queue.shift()!;
+    // Read with a moving head index: Array.shift() is O(n)
+    for (let head = 0; head < queue.length; head++) {
+      const vertex = queue[head];
       const key = this.key(vertex);
       if (visited.has(key)) {
         continue;

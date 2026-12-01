@@ -27,14 +27,25 @@ export function lcm(a: bigint, b: bigint) {
   return (b / gcd(b, a)) * a;
 }
 
+/**
+ * Returns the modular multiplicative inverse of `a` modulo `m`,
+ * or -1n if it does not exist. Uses the extended Euclidean algorithm.
+ */
 export function invmod(a: bigint, m: bigint): bigint {
-  a = mod(a, m);
-  for (let x = 1n; x < m; x++) {
-    if (mod(a * x, m) === 1n) {
-      return x;
-    }
+  if (m <= 1n) {
+    return -1n;
   }
-  return -1n;
+
+  let [oldR, r] = [mod(a, m), m];
+  let [oldS, s] = [1n, 0n];
+
+  while (r !== 0n) {
+    const q = oldR / r;
+    [oldR, r] = [r, oldR - q * r];
+    [oldS, s] = [s, oldS - q * s];
+  }
+
+  return oldR === 1n ? mod(oldS, m) : -1n;
 }
 
 export function modexp(base: bigint, exp: bigint, mod: bigint): bigint {
