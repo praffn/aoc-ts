@@ -1,43 +1,14 @@
-const cardinals = [
-  // top
-  [0, -1],
-  // right
-  [1, 0],
-  // bottom
-  [0, 1],
-  // left
-  [-1, 0],
-];
-
-const diagonals = [
-  // top-left
-  [-1, -1],
-  // top-right
-  [1, -1],
-  // bottom-right
-  [1, 1],
-  // bottom-left
-  [-1, 1],
-];
-
-const moore = [
-  // top
-  [0, -1],
-  // top-right
-  [1, -1],
-  // right
-  [1, 0],
-  // bottom-right
-  [1, 1],
-  // bottom
-  [0, 1],
-  // bottom-left
-  [-1, 1],
-  // left
-  [-1, 0],
-  // top-left
-  [-1, -1],
-];
+// Neighbor offsets as parallel dx/dy arrays.
+// Cardinal order: top, right, bottom, left.
+const CARDINAL_DX = [0, 1, 0, -1];
+const CARDINAL_DY = [-1, 0, 1, 0];
+// Diagonal order: top-left, top-right, bottom-right, bottom-left.
+const DIAGONAL_DX = [-1, 1, 1, -1];
+const DIAGONAL_DY = [-1, -1, 1, 1];
+// Moore order: top, top-right, right, bottom-right, bottom, bottom-left, left,
+// top-left.
+const MOORE_DX = [0, 1, 1, 1, 0, -1, -1, -1];
+const MOORE_DY = [-1, -1, 0, 1, 1, 1, 0, -1];
 
 export class Array2D<T> {
   #data: Array<T>;
@@ -101,6 +72,27 @@ export class Array2D<T> {
     return [i % this.#width, Math.floor(i / this.#width)];
   }
 
+  /**
+   * Yields the in-bounds neighbors of (x, y) at the given offsets.
+   */
+  *#neighborsAt(
+    x: number,
+    y: number,
+    dxs: ReadonlyArray<number>,
+    dys: ReadonlyArray<number>
+  ): Generator<[T, number, number]> {
+    const width = this.#width;
+    const height = this.#height;
+    const data = this.#data;
+    for (let i = 0; i < dxs.length; i++) {
+      const nx = x + dxs[i];
+      const ny = y + dys[i];
+      if (nx >= 0 && nx < width && ny >= 0 && ny < height) {
+        yield [data[ny * width + nx], nx, ny];
+      }
+    }
+  }
+
   isInBounds(x: number, y: number) {
     return x >= 0 && x < this.#width && y >= 0 && y < this.#height;
   }
@@ -139,15 +131,23 @@ export class Array2D<T> {
   }
 
   *rows() {
+    const width = this.#width;
     for (let y = 0; y < this.#height; y++) {
-      yield Array.from(this.row(y));
+      yield this.#data.slice(y * width, (y + 1) * width);
     }
   }
 
+  /**
+   * Yields the values of row `y`. A negative `y` counts from the bottom.
+   */
   *row(y: number) {
     y = y < 0 ? this.#height + y : y;
+    if (this.#width > 0 && !this.isInBounds(0, y)) {
+      throw new Error("Out of bounds");
+    }
+    const start = y * this.#width;
     for (let x = 0; x < this.#width; x++) {
-      yield this.get(x, y);
+      yield this.#data[start + x];
     }
   }
 
@@ -157,10 +157,16 @@ export class Array2D<T> {
     }
   }
 
+  /**
+   * Yields the values of column `x`. A negative `x` counts from the right.
+   */
   *column(x: number) {
     x = x < 0 ? this.#width + x : x;
+    if (this.#height > 0 && !this.isInBounds(x, 0)) {
+      throw new Error("Out of bounds");
+    }
     for (let y = 0; y < this.#height; y++) {
-      yield this.get(x, y);
+      yield this.#data[y * this.#width + x];
     }
   }
 
@@ -178,11 +184,18 @@ export class Array2D<T> {
   sum(this: Array2D<number>): number;
   sum(by: (value: T) => number): number;
   sum(by?: (value: T) => number): number {
+    const data = this.#data;
+    let sum = 0;
     if (by) {
-      return this.#data.reduce((sum, value) => sum + by(value), 0);
+      for (let i = 0; i < data.length; i++) {
+        sum += by(data[i]);
+      }
+    } else {
+      for (let i = 0; i < data.length; i++) {
+        sum += data[i] as number;
+      }
     }
-
-    return this.#data.reduce((sum, value) => sum + (value as number), 0);
+    return sum;
   }
 
   /**
@@ -196,10 +209,14 @@ export class Array2D<T> {
       return this.#data.length;
     }
 
+    const data = this.#data;
+    const width = this.#width;
     let total = 0;
-    for (const [value, x, y] of this.entries()) {
-      if (predicate(value, x, y)) {
-        total++;
+    for (let y = 0, i = 0; y < this.#height; y++) {
+      for (let x = 0; x < width; x++, i++) {
+        if (predicate(data[i], x, y)) {
+          total++;
+        }
       }
     }
 
@@ -215,10 +232,12 @@ export class Array2D<T> {
       throw new Error("Can only transpose square matrices");
     }
 
-    const newData = new Array(this.#data.length);
-    for (let y = 0; y < this.#height; y++) {
-      for (let x = 0; x < this.#width; x++) {
-        newData[this.#index(y, x)] = this.get(x, y);
+    const N = this.#width;
+    const data = this.#data;
+    const newData = new Array(data.length);
+    for (let y = 0; y < N; y++) {
+      for (let x = 0; x < N; x++) {
+        newData[x * N + y] = data[y * N + x];
       }
     }
 
@@ -351,14 +370,17 @@ export class Array2D<T> {
       throw new Error("Out of bounds");
     }
 
-    const cropped = new Array2D<T>(width, height);
-
+    const data = new Array<T>(width * height);
     for (let ny = y; ny < yEnd; ny++) {
+      const from = ny * this.#width;
+      const to = (ny - y) * width - x;
       for (let nx = x; nx < xEnd; nx++) {
-        cropped.set(nx - x, ny - y, this.get(nx, ny));
+        data[to + nx] = this.#data[from + nx];
       }
     }
 
+    const cropped = new Array2D<T>(width, height);
+    cropped.#data = data;
     return cropped;
   }
 
@@ -371,44 +393,52 @@ export class Array2D<T> {
   }
 
   toString() {
-    const rows = new Array(this.#height);
+    const rows = new Array<string>(this.#height);
+    const width = this.#width;
     for (let y = 0; y < this.#height; y++) {
-      rows[y] = Array.from(this.row(y));
+      rows[y] = this.#data.slice(y * width, (y + 1) * width).join("");
     }
 
-    return rows.map((row) => row.join("")).join("\n");
+    return rows.join("\n");
   }
 
   /**
    * Returns an iterator over the elements of the array.
    * The order is row-major.
    */
-  *[Symbol.iterator]() {
-    for (const value of this.#data) {
-      yield value;
-    }
+  [Symbol.iterator]() {
+    return this.#data.values();
   }
 
   /**
-   * Returns an iterator over the elements of the array.
+   * Returns an iterator over the elements of the array, row-major.
    */
-  *values() {
-    yield* this.#data;
+  values() {
+    return this.#data.values();
   }
 
+  /**
+   * Returns an iterator over all coordinates, row-major.
+   */
   *coords(): Generator<[number, number]> {
-    for (let i = 0; i < this.#data.length; i++) {
-      yield this.#deindex(i);
+    for (let y = 0; y < this.#height; y++) {
+      for (let x = 0; x < this.#width; x++) {
+        yield [x, y];
+      }
     }
   }
 
   /**
-   * Returns an iterator over the elements and coordinates of the array.
+   * Returns an iterator over the elements and coordinates of the array,
+   * row-major.
    */
   *entries(): Generator<[T, number, number]> {
-    for (const [index, value] of this.#data.entries()) {
-      const [x, y] = this.#deindex(index);
-      yield [value, x, y];
+    const data = this.#data;
+    const width = this.#width;
+    for (let y = 0, i = 0; y < this.#height; y++) {
+      for (let x = 0; x < width; x++, i++) {
+        yield [data[i], x, y];
+      }
     }
   }
 
@@ -424,9 +454,6 @@ export class Array2D<T> {
     const y = top;
     const w = this.#width - left - right;
     const h = this.#height - top - bottom;
-
-    // console.log({ x, y, w, h });
-
     return this.crop(x, y, w, h);
   }
 
@@ -437,13 +464,21 @@ export class Array2D<T> {
    * Throws if any part of the array is out of bounds
    */
   paste(x: number, y: number, data: Array2D<T>) {
-    if (x + data.width > this.#width || y + data.height > this.#height) {
+    if (
+      x < 0 ||
+      y < 0 ||
+      x + data.width > this.#width ||
+      y + data.height > this.#height
+    ) {
       throw new Error("Out of bounds");
     }
 
+    const source = data.#data;
     for (let dy = 0; dy < data.height; dy++) {
+      const from = dy * data.width;
+      const to = (y + dy) * this.#width + x;
       for (let dx = 0; dx < data.width; dx++) {
-        this.set(x + dx, y + dy, data.get(dx, dy));
+        this.#data[to + dx] = source[from + dx];
       }
     }
 
@@ -457,8 +492,9 @@ export class Array2D<T> {
   findCoordinates(
     predicate: (value: T) => boolean
   ): [number, number] | undefined {
-    for (const [i, value] of this.#data.entries()) {
-      if (predicate(value)) {
+    const data = this.#data;
+    for (let i = 0; i < data.length; i++) {
+      if (predicate(data[i])) {
         return this.#deindex(i);
       }
     }
@@ -467,35 +503,50 @@ export class Array2D<T> {
   *findAllCoordinates(
     predicate: (value: T) => boolean
   ): Generator<[number, number]> {
-    for (const [i, value] of this.#data.entries()) {
-      if (predicate(value)) {
+    const data = this.#data;
+    for (let i = 0; i < data.length; i++) {
+      if (predicate(data[i])) {
         yield this.#deindex(i);
       }
     }
   }
 
   forEach(callback: (value: T, x: number, y: number) => void) {
-    for (const [value, x, y] of this.entries()) {
-      callback(value, x, y);
+    const data = this.#data;
+    const width = this.#width;
+    for (let y = 0, i = 0; y < this.#height; y++) {
+      for (let x = 0; x < width; x++, i++) {
+        callback(data[i], x, y);
+      }
     }
   }
 
   map<U>(callback: (value: T, x: number, y: number) => U): Array2D<U> {
-    const newData = this.#data.map((value, i) => {
-      const [x, y] = this.#deindex(i);
-      return callback(value, x, y);
-    });
+    const data = this.#data;
+    const width = this.#width;
+    const newData = new Array<U>(data.length);
+    for (let y = 0, i = 0; y < this.#height; y++) {
+      for (let x = 0; x < width; x++, i++) {
+        newData[i] = callback(data[i], x, y);
+      }
+    }
 
-    return new Array2D(this.#width, newData);
+    const result = new Array2D<U>(width, this.#height);
+    result.#data = newData;
+    return result;
   }
 
   reduce<S>(
     callback: (acc: S, value: T, x: number, y: number) => S,
     initialState: S
   ): S {
+    const data = this.#data;
+    const width = this.#width;
     let acc = initialState;
-    for (const [value, x, y] of this.entries()) {
-      acc = callback(acc, value, x, y);
+    for (let y = 0, i = 0; y < this.#height; y++) {
+      for (let x = 0; x < width; x++, i++) {
+        acc = callback(acc, data[i], x, y);
+      }
     }
     return acc;
   }
@@ -508,19 +559,20 @@ export class Array2D<T> {
     }
 
     let min: T | undefined = undefined;
-    let minX = 0;
-    let minY = 0;
+    let minIndex = 0;
     let minVal = Infinity;
 
-    for (const [value, x, y] of this.entries()) {
+    const data = this.#data;
+    for (let i = 0; i < data.length; i++) {
+      const value = data[i];
       const val = by ? by(value) : (value as unknown as number);
       if (val < minVal) {
         min = value;
-        minX = x;
-        minY = y;
+        minIndex = i;
         minVal = val;
       }
     }
+    const [minX, minY] = this.#deindex(minIndex);
 
     return [min!, minX, minY];
   }
@@ -533,19 +585,20 @@ export class Array2D<T> {
     }
 
     let max: T | undefined = undefined;
-    let maxX = 0;
-    let maxY = 0;
+    let maxIndex = 0;
     let maxVal = -Infinity;
 
-    for (const [value, x, y] of this.entries()) {
+    const data = this.#data;
+    for (let i = 0; i < data.length; i++) {
+      const value = data[i];
       const val = by ? by(value) : (value as unknown as number);
       if (val > maxVal) {
         max = value;
-        maxX = x;
-        maxY = y;
+        maxIndex = i;
         maxVal = val;
       }
     }
+    const [maxX, maxY] = this.#deindex(maxIndex);
 
     return [max!, maxX, maxY];
   }
@@ -555,14 +608,8 @@ export class Array2D<T> {
    * The order is: top, right, bottom, left.
    * For edge/corner cells, the neighbors that are out of bounds are skipped.
    */
-  *neighbors(x: number, y: number): Generator<[T, number, number]> {
-    for (const [dx, dy] of cardinals) {
-      const nx = x + dx;
-      const ny = y + dy;
-      if (this.isInBounds(nx, ny)) {
-        yield [this.get(nx, ny), nx, ny];
-      }
-    }
+  neighbors(x: number, y: number): Generator<[T, number, number]> {
+    return this.#neighborsAt(x, y, CARDINAL_DX, CARDINAL_DY);
   }
 
   /**
@@ -570,14 +617,8 @@ export class Array2D<T> {
    * The order is: top-left, top-right, bottom-right, bottom-left.
    * For edge/corner cells, the neighbors that are out of bounds are skipped.
    */
-  *diagonalNeighbors(x: number, y: number): Generator<[T, number, number]> {
-    for (const [dx, dy] of diagonals) {
-      const nx = x + dx;
-      const ny = y + dy;
-      if (this.isInBounds(nx, ny)) {
-        yield [this.get(nx, ny), nx, ny];
-      }
-    }
+  diagonalNeighbors(x: number, y: number): Generator<[T, number, number]> {
+    return this.#neighborsAt(x, y, DIAGONAL_DX, DIAGONAL_DY);
   }
 
   /**
@@ -586,13 +627,7 @@ export class Array2D<T> {
    * left, top-left.
    * For edge/corner cells, the neighbors that are out of bounds are skipped.
    */
-  *mooreNeighbors(x: number, y: number): Generator<[T, number, number]> {
-    for (const [dx, dy] of moore) {
-      const nx = x + dx;
-      const ny = y + dy;
-      if (this.isInBounds(nx, ny)) {
-        yield [this.get(nx, ny), nx, ny];
-      }
-    }
+  mooreNeighbors(x: number, y: number): Generator<[T, number, number]> {
+    return this.#neighborsAt(x, y, MOORE_DX, MOORE_DY);
   }
 }

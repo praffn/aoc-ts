@@ -1,17 +1,9 @@
 import type { Vec2 } from "../linalg/vec2.ts";
 
-const DIRECTIONS = [
-  // top, right, bottom, left
-  [0, -1],
-  [1, 0],
-  [0, 1],
-  [-1, 0],
-  // diagonals
-  [1, -1],
-  [1, 1],
-  [-1, 1],
-  [-1, -1],
-];
+// Neighbor offsets: top, right, bottom, left, then the diagonals top-right,
+// bottom-right, bottom-left, top-left. The first four are the cardinals.
+const DX = [0, 1, 0, -1, 1, 1, -1, -1];
+const DY = [-1, 0, 1, 0, -1, 1, 1, -1];
 
 export interface TraversalConfig<T> {
   allowDiagonals?: boolean;
@@ -47,7 +39,7 @@ export class Grid2D<T> {
       fill !== undefined
         ? typeof fill === "function"
           ? (_: number, i: number) =>
-              (fill as any)(Math.floor(i % width), Math.floor(i / width))
+              (fill as any)(i % width, Math.floor(i / width))
           : () => fill
         : undefined;
 
@@ -115,42 +107,53 @@ export class Grid2D<T> {
     return x >= 0 && x < this.width && y >= 0 && y < this.height;
   }
 
-  *neighbors(
+  /**
+   * Yields the in-bounds neighbors among the first `count` offsets of DX/DY
+   * that pass the predicate.
+   */
+  *#neighborsUpTo(
+    count: number,
     x: number,
     y: number,
     predicate?: (value: T) => boolean
-  ): Iterable<{ value: T; x: number; y: number }> {
-    for (let i = 0; i < 4; i++) {
-      const [dx, dy] = DIRECTIONS[i];
-      const nx = x + dx;
-      const ny = y + dy;
-
-      if (this.isValidPosition(nx, ny)) {
-        const neighborValue = this.at(nx, ny);
-        if (predicate === undefined || predicate(neighborValue)) {
-          yield { value: neighborValue, x: nx, y: ny };
+  ): Generator<{ value: T; x: number; y: number }> {
+    const width = this.width;
+    const height = this.height;
+    const items = this.#items;
+    for (let i = 0; i < count; i++) {
+      const nx = x + DX[i];
+      const ny = y + DY[i];
+      if (nx >= 0 && nx < width && ny >= 0 && ny < height) {
+        const value = items[ny * width + nx];
+        if (predicate === undefined || predicate(value)) {
+          yield { value, x: nx, y: ny };
         }
       }
     }
   }
 
-  *neighborsWithDiagonals(
+  /**
+   * Yields the in-bounds cardinal neighbors in the order top, right, bottom,
+   * left, optionally filtered by a predicate.
+   */
+  neighbors(
+    x: number,
+    y: number,
+    predicate?: (value: T) => boolean
+  ): Iterable<{ value: T; x: number; y: number }> {
+    return this.#neighborsUpTo(4, x, y, predicate);
+  }
+
+  /**
+   * Like `neighbors`, followed by the diagonals top-right, bottom-right,
+   * bottom-left, top-left.
+   */
+  neighborsWithDiagonals(
     x: number,
     y: number,
     predicate?: (value: T) => boolean
   ): Generator<{ value: T; x: number; y: number }> {
-    for (let i = 0; i < 8; i++) {
-      const [dx, dy] = DIRECTIONS[i];
-      const nx = x + dx;
-      const ny = y + dy;
-
-      if (this.isValidPosition(nx, ny)) {
-        const neighborValue = this.at(nx, ny);
-        if (predicate === undefined || predicate(neighborValue)) {
-          yield { value: neighborValue, x: nx, y: ny };
-        }
-      }
-    }
+    return this.#neighborsUpTo(8, x, y, predicate);
   }
 
   [Symbol.iterator](): Iterator<[value: T, x: number, y: number]> {
@@ -230,11 +233,17 @@ export class Grid2D<T> {
   }
 
   count(predicate: (value: T, x: number, y: number) => boolean): number {
-    return this.#items.filter((value, index) => {
-      const x = index % this.width;
-      const y = Math.floor(index / this.width);
-      return predicate(value, x, y);
-    }).length;
+    const items = this.#items;
+    const width = this.width;
+    let total = 0;
+    for (let y = 0, i = 0; y < this.height; y++) {
+      for (let x = 0; x < width; x++, i++) {
+        if (predicate(items[i], x, y)) {
+          total++;
+        }
+      }
+    }
+    return total;
   }
 
   *dfs(
@@ -242,7 +251,11 @@ export class Grid2D<T> {
     y: number,
     config: Partial<TraversalConfig<T>> = {}
   ): Iterable<[value: T, x: number, y: number]> {
-    const visited = new Set<number>();
+    const size = this.#items.length;
+    const visitedInGrid = new Uint8Array(size);
+    const visitedOutside = new Set<number>();
+    const isVisited = (i: number) =>
+      i >= 0 && i < size ? visitedInGrid[i] === 1 : visitedOutside.has(i);
     const stack = [[x, y]];
     const startValue = this.at(x, y);
 
@@ -257,11 +270,15 @@ export class Grid2D<T> {
       const [x, y] = stack.pop()!;
       const index = y * this.width + x;
 
-      if (visited.has(index)) {
+      if (isVisited(index)) {
         continue;
       }
 
-      visited.add(index);
+      if (index >= 0 && index < size) {
+        visitedInGrid[index] = 1;
+      } else {
+        visitedOutside.add(index);
+      }
       if (!predicate(this.at(x, y), x, y)) {
         continue;
       }
@@ -269,7 +286,7 @@ export class Grid2D<T> {
       yield [this.at(x, y), x, y];
 
       for (const { x: nx, y: ny } of getNeighbors(x, y)) {
-        if (visited.has(ny * this.width + nx)) {
+        if (isVisited(ny * this.width + nx)) {
           continue;
         }
 
@@ -285,35 +302,41 @@ export class Grid2D<T> {
   *regions(
     predicate?: (v: T) => boolean
   ): Generator<Array<[x: number, y: number, neighbors: number]>> {
-    const visited = new Set<number>();
+    const items = this.#items;
+    const width = this.width;
+    const height = this.height;
+    const visited = new Uint8Array(items.length);
 
     const floodFill = (index: number) => {
       const stack = [index];
       const region: Array<[number, number, number]> = [];
-      const searchValue = this.#items[index];
+      const searchValue = items[index];
 
       while (stack.length > 0) {
         const current = stack.pop()!;
-        if (visited.has(current)) {
+        if (visited[current]) {
           continue;
         }
 
-        visited.add(current);
-        const x = current % this.width;
-        const y = Math.floor(current / this.width);
+        visited[current] = 1;
+        const x = current % width;
+        const y = Math.floor(current / width);
         let neighborCount = 0;
 
-        for (const { value, x: nx, y: ny } of this.neighbors(x, y)) {
-          if (predicate) {
-            if (!predicate(value)) {
-              continue;
-            }
-          } else if (value !== searchValue) {
+        for (let d = 0; d < 4; d++) {
+          const nx = x + DX[d];
+          const ny = y + DY[d];
+          if (nx < 0 || nx >= width || ny < 0 || ny >= height) {
+            continue;
+          }
+
+          const value = items[ny * width + nx];
+          if (predicate ? !predicate(value) : value !== searchValue) {
             continue;
           }
 
           neighborCount++;
-          stack.push(ny * this.width + nx);
+          stack.push(ny * width + nx);
         }
 
         region.push([x, y, neighborCount]);
@@ -322,8 +345,8 @@ export class Grid2D<T> {
       return region;
     };
 
-    for (let i = 0; i < this.#items.length; i++) {
-      if (visited.has(i)) {
+    for (let i = 0; i < items.length; i++) {
+      if (visited[i]) {
         continue;
       }
 
