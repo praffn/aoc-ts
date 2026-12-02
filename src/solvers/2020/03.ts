@@ -1,4 +1,4 @@
-import { numericProduct } from "../../lib/iter.ts";
+import { prod } from "../../lib/iter.ts";
 import { createSolverWithLineArray } from "../../solution.ts";
 
 /**
@@ -35,7 +35,7 @@ export default createSolverWithLineArray(async (input) => {
   const first = traverse(map, 3, 1);
   const second =
     first *
-    numericProduct(slopesToCheck.map(([dx, dy]) => traverse(map, dx, dy)));
+    prod(slopesToCheck.map(([dx, dy]) => traverse(map, dx, dy)));
 
   return {
     first: first,

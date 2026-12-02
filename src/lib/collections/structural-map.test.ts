@@ -140,4 +140,16 @@ describe("StructuralMap", () => {
       t.assert.equal(map.get(makeVec2(2, 42)), 10);
     });
   });
+
+  describe("decrement", () => {
+    it("returns the new value", (t) => {
+      const map = new StructuralMap<Vec2, number>(key);
+      map.set(makeVec2(1, 1), 5);
+
+      t.assert.equal(map.decrement(makeVec2(1, 1)), 4);
+      t.assert.equal(map.decrement(makeVec2(1, 1), 3), 1);
+      t.assert.equal(map.decrement(makeVec2(9, 9)), -1);
+      t.assert.equal(map.get(makeVec2(9, 9)), -1);
+    });
+  });
 });

@@ -1,12 +1,12 @@
-import { minBy, numericProduct, range, sum } from "../../lib/iter.ts";
-import { Range } from "../../lib/range.ts";
+import { minBy, prod, range, sum } from "../../lib/iter.ts";
+import { Interval } from "../../lib/interval.ts";
 import { createSolverWithString } from "../../solution.ts";
 
 //#region Types & Data
 
 type Rule = {
   name: string;
-  ranges: Array<Range>;
+  ranges: Array<Interval>;
 };
 
 /**
@@ -33,8 +33,8 @@ function parseRules(ruleSet: string): Array<Rule> {
 
   for (const line of ruleSet.split("\n")) {
     const [, name, min1, max1, min2, max2] = line.match(re)!;
-    const range1 = Range.inclusive(+min1, +max1);
-    const range2 = Range.inclusive(+min2, +max2);
+    const range1 = Interval.inclusive(+min1, +max1);
+    const range2 = Interval.inclusive(+min2, +max2);
     rules.push({
       name,
       ranges: [range1, range2],
@@ -167,6 +167,6 @@ export default createSolverWithString(async (input) => {
 
   return {
     first: errorRate,
-    second: numericProduct(departureFields),
+    second: prod(departureFields),
   };
 });

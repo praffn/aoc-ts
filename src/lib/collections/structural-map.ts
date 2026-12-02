@@ -54,6 +54,11 @@ export class StructuralMap<K, V> {
     return value;
   }
 
+  /**
+   * Replaces the value for `key` with `updater(value)`. If the key is missing,
+   * applies `updater` to `defaultValue` and inserts the result; with no
+   * default, a missing key is left unchanged.
+   */
   update(key: K, updater: (value: V) => V): void;
   update(key: K, updater: (value: V) => V, defaultValue: V): void;
   update(key: K, updater: (value: V) => V, defaultValue?: V) {
@@ -96,15 +101,27 @@ export class StructuralMap<K, V> {
     return this.#map.values().map((entry) => [entry.key, entry.value] as const);
   }
 
+  /**
+   * Adds `amount` to the value for `key`, treating a missing key as 0.
+   * Returns the new value.
+   */
   increment(this: StructuralMap<K, number>, key: K, amount = 1) {
-    const current = this.get(key) ?? 0;
-    const newAmount = current + amount;
-    this.set(key, newAmount);
-    return newAmount;
+    const k = this.key(key);
+    const entry = this.#map.get(k);
+    if (entry) {
+      return (entry.value += amount);
+    }
+
+    this.#map.set(k, { key, value: amount });
+    return amount;
   }
 
+  /**
+   * Subtracts `amount` from the value for `key`, treating a missing key as 0.
+   * Returns the new value.
+   */
   decrement(this: StructuralMap<K, number>, key: K, amount = 1) {
-    this.increment(key, -amount);
+    return this.increment(key, -amount);
   }
 
   forEach(callback: (value: V, key: K) => void) {

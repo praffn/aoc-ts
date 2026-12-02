@@ -1,5 +1,4 @@
 import { combinations } from "../../lib/iter.ts";
-import { intersection } from "../../lib/sets.ts";
 import { createSolver } from "../../solution.ts";
 
 class UndirectedGraph {
@@ -67,8 +66,8 @@ class UndirectedGraph {
       for (const vertex of Pa.filter((node) => !neighbors.has(node))) {
         const newR = new Set(R).add(vertex);
         const neighbors = this.#adj.get(vertex)!;
-        const newP = intersection(P, neighbors);
-        const newX = intersection(X, neighbors);
+        const newP = P.intersection(neighbors);
+        const newX = X.intersection(neighbors);
 
         bronKerbosch(newR, newP, newX);
 

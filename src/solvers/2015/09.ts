@@ -1,5 +1,5 @@
 import { UndirectedGraph } from "../../lib/graph/undirected-graph.ts";
-import { permute, slidingWindow } from "../../lib/iter.ts";
+import { heapPermutations, slidingWindow } from "../../lib/iter.ts";
 import { createSolver } from "../../solution.ts";
 
 function parseLine(line: string): {
@@ -24,7 +24,7 @@ export default createSolver(async (input) => {
     graph.addEdge(from, to, distance);
   }
 
-  const nodePermutations = permute(graph.vertices());
+  const nodePermutations = heapPermutations(graph.vertices());
 
   let shortestDistance = Infinity;
   let longestDistance = -Infinity;

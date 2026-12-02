@@ -42,7 +42,11 @@ export function all<T>(it: Iterable<T>, predicate: Predicate<T>): boolean {
   return true;
 }
 
-export function isMonotonic(ns: Iterable<number>): boolean {
+/**
+ * Returns true if the values are strictly increasing or strictly decreasing.
+ * Equal neighbours make it false; see isNonDecreasing and isNonIncreasing.
+ */
+export function isStrictlyMonotonic(ns: Iterable<number>): boolean {
   // Materialize so one-shot iterables (generators) can be checked twice
   const values = Array.isArray(ns) ? ns : Array.from(ns);
   return isStrictlyDecreasing(values) || isStrictlyIncreasing(values);
@@ -64,7 +68,12 @@ export function isStrictlyDecreasing(ns: Iterable<number>): boolean {
   return all(slidingWindow(ns, 2), ([a, b]) => a > b);
 }
 
-export function* permute<T>(it: Iterable<T>): Generator<Array<T>> {
+/**
+ * Yields every permutation of all items using Heap's algorithm, which does one
+ * swap per permutation. The order is not lexicographic; use `permutations` for
+ * that, or to choose only `r` items.
+ */
+export function* heapPermutations<T>(it: Iterable<T>): Generator<Array<T>> {
   const arr = Array.from(it);
   const len = arr.length;
   const control = Array(len).fill(0);
@@ -139,6 +148,16 @@ export function* cartesianRange(
   }
 }
 
+export function chain<T, U>(a: Iterable<T>, b: Iterable<U>): Generator<T | U>;
+export function chain<T, U, V>(
+  a: Iterable<T>,
+  b: Iterable<U>,
+  c: Iterable<V>
+): Generator<T | U | V>;
+export function chain<T>(...iterables: Array<Iterable<T>>): Generator<T>;
+export function chain(
+  ...iterables: Array<Iterable<unknown>>
+): Generator<unknown>;
 export function* chain<T>(...iterables: Array<Iterable<T>>): Generator<T> {
   for (const it of iterables) {
     yield* it;
@@ -470,7 +489,11 @@ export function sum(ns: Iterable<number>): number {
   return sum;
 }
 
-export function numericProduct(ns: Iterable<number>): number {
+/**
+ * Returns the product of all numbers (1 for none). For the cartesian product
+ * of iterables, see `product`.
+ */
+export function prod(ns: Iterable<number>): number {
   let product = 1;
   for (const n of ns) {
     product *= n;
@@ -548,22 +571,5 @@ export function* powerSet<T>(iterable: Iterable<T>): Generator<Array<T>> {
     }
 
     yield current;
-  }
-}
-
-export function combine<T, U>(a: Iterable<T>, b: Iterable<U>): Generator<T | U>;
-export function combine<T, U, V>(
-  a: Iterable<T>,
-  b: Iterable<U>,
-  c: Iterable<V>
-): Generator<T | U | V>;
-export function combine(
-  ...iterables: Array<Iterable<unknown>>
-): Generator<unknown>;
-export function* combine(
-  ...iterables: Array<Iterable<unknown>>
-): Generator<unknown> {
-  for (const iterable of iterables) {
-    yield* iterable;
   }
 }

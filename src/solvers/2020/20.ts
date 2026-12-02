@@ -1,5 +1,5 @@
 import { Array2D } from "../../lib/collections/array2d.ts";
-import { numericProduct, range, zip } from "../../lib/iter.ts";
+import { prod, range, zip } from "../../lib/iter.ts";
 import { createSolverWithString } from "../../solution.ts";
 
 // Code here is heavily inspired by Seth Geoghegan's solution:
@@ -371,7 +371,7 @@ export default createSolverWithString(async (input) => {
   const finalImage = image.reassemble();
 
   return {
-    first: numericProduct(image.corners().map((t) => t.id)),
+    first: prod(image.corners().map((t) => t.id)),
     second: findWaterRoughness(finalImage),
   };
 });

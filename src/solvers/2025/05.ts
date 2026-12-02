@@ -1,5 +1,5 @@
 import { sum } from "../../lib/iter.ts";
-import { Range } from "../../lib/range.ts";
+import { Interval } from "../../lib/interval.ts";
 import { createSolverWithString } from "../../solution.ts";
 
 /**
@@ -7,12 +7,12 @@ import { createSolverWithString } from "../../solution.ts";
  * - An array of ranges representing the fresh ingredients
  * - An array of ingredient ids
  */
-function parse(input: string): [freshRanges: Array<Range>, ids: Array<number>] {
+function parse(input: string): [freshRanges: Array<Interval>, ids: Array<number>] {
   const [rawRanges, rawIds] = input.split("\n\n");
 
   const freshRanges = rawRanges.split("\n").map((line) => {
     const [start, end] = line.split("-").map((n) => Number.parseInt(n));
-    return Range.inclusive(start, end);
+    return Interval.inclusive(start, end);
   });
 
   const ids = rawIds.split("\n").map((line) => Number.parseInt(line));
@@ -25,7 +25,7 @@ function parse(input: string): [freshRanges: Array<Range>, ids: Array<number>] {
  * contained within the ranges
  */
 function findTotalFreshIngredients(
-  freshRanges: Array<Range>,
+  freshRanges: Array<Interval>,
   ids: Array<number>
 ): number {
   // We can just filter out the ids that are not contained in any range, and
@@ -39,7 +39,7 @@ function findTotalFreshIngredients(
  * Given a list of fresh ranges, returns the total number of unique ids that are
  * contained within those ranges
  */
-function countUniqueFreshIds(ranges: Range[]): number {
+function countUniqueFreshIds(ranges: Interval[]): number {
   // Lets sort by start value to make it easier to merge ranges
   const sortedRanges = ranges.toSorted((a, b) => a.start - b.start);
 

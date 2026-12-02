@@ -1,5 +1,5 @@
 import { Array2D } from "../../lib/collections/array2d.ts";
-import { combine } from "../../lib/iter.ts";
+import { chain } from "../../lib/iter.ts";
 import { createSolverWithString } from "../../solution.ts";
 
 type Board = Array2D<[number, boolean]>;
@@ -38,7 +38,7 @@ function mark(board: Board, number: number) {
  * Returns true if the board has a bingo, i.e. an entire row or column is marked.
  */
 function hasBingo(board: Board) {
-  for (const rowOrColumn of combine(board.rows(), board.columns())) {
+  for (const rowOrColumn of chain(board.rows(), board.columns())) {
     if (rowOrColumn.every((c) => c[1])) {
       return true;
     }

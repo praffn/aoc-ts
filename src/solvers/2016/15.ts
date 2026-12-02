@@ -1,4 +1,4 @@
-import { numericProduct } from "../../lib/iter.ts";
+import { prod } from "../../lib/iter.ts";
 import { createSolver } from "../../solution.ts";
 
 type Disc = {
@@ -20,15 +20,15 @@ function mmi(a: number, mod: number) {
 }
 
 function solveCRT(remainders: Array<number>, moduli: Array<number>) {
-  const prod = numericProduct(moduli);
+  const M = prod(moduli);
 
   let sum = 0;
   for (let i = 0; i < moduli.length; i++) {
-    const p = prod / moduli[i];
+    const p = M / moduli[i];
     sum += remainders[i] * mmi(p, moduli[i]) * p;
   }
 
-  return sum % prod;
+  return sum % M;
 }
 
 function solve(discs: Array<Disc>): number {

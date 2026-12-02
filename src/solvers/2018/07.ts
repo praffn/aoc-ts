@@ -1,5 +1,5 @@
 import { PriorityQueue } from "../../lib/collections/priority-queue.ts";
-import { getOrSet } from "../../lib/dicts.ts";
+import { getOrInsertWith } from "../../lib/dicts.ts";
 import { min } from "../../lib/iter.ts";
 import { createSolver } from "../../solution.ts";
 
@@ -108,8 +108,8 @@ export default createSolver(async (input) => {
     const parts = line.split(" ");
     const from = parts[1];
     const to = parts[7];
-    getOrSet(adj, from, () => new Set()).add(to);
-    getOrSet(adj, to, () => new Set());
+    getOrInsertWith(adj, from, () => new Set()).add(to);
+    getOrInsertWith(adj, to, () => new Set());
     inDegree.set(to, (inDegree.get(to) ?? 0) + 1);
   }
 

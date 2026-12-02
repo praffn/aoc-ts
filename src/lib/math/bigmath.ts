@@ -6,6 +6,9 @@ export function mod(a: bigint, b: bigint): bigint {
   return ((a % b) + b) % b;
 }
 
+/**
+ * Greatest common divisor. Always non-negative; gcd(0n, 0n) is 0n.
+ */
 export function gcd(a: bigint, b: bigint) {
   // iterative was waaaay faster than recursive
   let tmp;
@@ -15,7 +18,7 @@ export function gcd(a: bigint, b: bigint) {
     a = tmp;
   }
 
-  return a;
+  return abs(a);
 }
 
 export function lcm(a: bigint, b: bigint) {

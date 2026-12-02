@@ -1,6 +1,6 @@
 import { Array2D } from "../../lib/collections/array2d.ts";
 import { Queue } from "../../lib/collections/queue.ts";
-import { min, numericProduct } from "../../lib/iter.ts";
+import { min, prod } from "../../lib/iter.ts";
 import { createSolverWithLineArray } from "../../solution.ts";
 
 /**
@@ -75,6 +75,6 @@ export default createSolverWithLineArray(async (input) => {
 
   return {
     first: computeRiskLevel(heightMap),
-    second: numericProduct(basinSizes.slice(0, 3)),
+    second: prod(basinSizes.slice(0, 3)),
   };
 });

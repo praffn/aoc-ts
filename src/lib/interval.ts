@@ -1,7 +1,8 @@
 /**
- * Represents an exclusive range of numbers, i.e. [start, end)
+ * A half-open interval [start, end). Iterating yields the integers in it.
+ * Not to be confused with `range` in iter.ts, a plain number generator.
  */
-export class Range {
+export class Interval {
   #start: number;
   #end: number;
 
@@ -19,62 +20,61 @@ export class Range {
   }
 
   /**
-   * Returns a new Range that is inclusive of the end value, i.e. [start, end]
+   * Returns a new Interval that is inclusive of the end value, i.e. [start, end]
    */
-  static inclusive(start: number, end: number): Range {
-    return new Range(start, end + 1);
+  static inclusive(start: number, end: number): Interval {
+    return new Interval(start, end + 1);
   }
 
   /**
-   * Returns the total number of values in the range
+   * Returns the total number of values in the interval
    */
   length(): number {
     return this.#end - this.#start;
   }
 
   /**
-   * Returns true if the given value is within the range
+   * Returns true if the given value is within the interval
    */
   contains(value: number): boolean {
     return value >= this.#start && value < this.#end;
   }
 
   /**
-   * Returns true if the given range overlaps with this range
+   * Returns true if the given interval overlaps with this interval
    */
-  overlaps(other: Range): boolean {
+  overlaps(other: Interval): boolean {
     return this.#start < other.#end && this.#end > other.#start;
-    // return this.contains(other.#start) || other.contains(this.#start);
   }
 
   /**
-   * Returns true if the given range touches but does not overlap with this range
+   * Returns true if the given interval touches but does not overlap with this interval
    */
-  touches(other: Range): boolean {
+  touches(other: Interval): boolean {
     return this.#end === other.#start || this.#start === other.#end;
   }
 
   /**
-   * Merges two ranges. It is the caller's responsibility to ensure that ranges
+   * Merges two intervals. It is the caller's responsibility to ensure that intervals
    * either overlap or touch.
    */
-  merge(other: Range): Range {
-    return new Range(
+  merge(other: Interval): Interval {
+    return new Interval(
       Math.min(this.#start, other.#start),
       Math.max(this.#end, other.#end)
     );
   }
 
   /**
-   * Returns true if the given range is fully contained within this range
+   * Returns true if the given interval is fully contained within this interval
    */
-  fullyContains(other: Range): boolean {
+  fullyContains(other: Interval): boolean {
     return this.contains(other.#start) && this.contains(other.#end - 1);
   }
 
   equals(other: unknown): boolean {
     return (
-      other instanceof Range &&
+      other instanceof Interval &&
       this.#start === other.#start &&
       this.#end === other.#end
     );

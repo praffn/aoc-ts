@@ -1,6 +1,6 @@
 import { combinations } from "../../lib/iter.ts";
 import { makeVec3, type Vec3 } from "../../lib/linalg/vec3.ts";
-import { Range } from "../../lib/range.ts";
+import { Interval } from "../../lib/interval.ts";
 import { createSolverWithLineArray } from "../../solution.ts";
 
 // Thanks to @tckmn (https://www.reddit.com/r/adventofcode/comments/18q40he/2023_day_24_part_2_a_straightforward_nonsolver/)
@@ -129,7 +129,7 @@ function makeMatrix(
  * Returns the number of intersections between any pair of hailstones within the
  * given range.
  */
-function solveFirst(hailstones: Array<Hailstone>, range: Range) {
+function solveFirst(hailstones: Array<Hailstone>, range: Interval) {
   let intersections = 0;
   for (const [a, b] of combinations(hailstones, 2)) {
     const intersection = getIntersection(a, b);
@@ -165,7 +165,7 @@ export default createSolverWithLineArray(
     const hailstones = input.map(parseHailstone);
 
     return {
-      first: solveFirst(hailstones, new Range(rangeMin, rangeMax)),
+      first: solveFirst(hailstones, new Interval(rangeMin, rangeMax)),
       second: solveSecond(hailstones),
     };
   }

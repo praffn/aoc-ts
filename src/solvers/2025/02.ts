@@ -1,15 +1,15 @@
-import { Range } from "../../lib/range.ts";
+import { Interval } from "../../lib/interval.ts";
 import { createSolverWithString } from "../../solution.ts";
 
 function parse(input: string) {
   const rawRanges = input.split(",");
-  const ranges: Array<Range> = [];
+  const ranges: Array<Interval> = [];
 
   for (const rawRange of rawRanges) {
     const [rawStart, rawEnd] = rawRange.trim().split("-");
 
     ranges.push(
-      Range.inclusive(Number.parseInt(rawStart), Number.parseInt(rawEnd))
+      Interval.inclusive(Number.parseInt(rawStart), Number.parseInt(rawEnd))
     );
   }
 

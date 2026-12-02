@@ -7,16 +7,16 @@ import {
   counter,
   divisors,
   enumerate,
-  isMonotonic,
+  isStrictlyMonotonic,
   isNonDecreasing,
   isNonIncreasing,
   isStrictlyDecreasing,
   isStrictlyIncreasing,
   max,
   min,
-  numericProduct,
+  prod,
   permutations,
-  permute,
+  heapPermutations,
   product,
   range,
   slidingWindow,
@@ -27,7 +27,6 @@ import {
   chunk,
   chunkWhile,
   minBy,
-  combine,
   minMax,
   maxBy,
   productRepeat,
@@ -85,9 +84,9 @@ describe("lib > iter", () => {
     });
   });
 
-  describe("permute", () => {
+  describe("heapPermutations", () => {
     test("empty", (t) => {
-      const actual = Array.from(permute([]));
+      const actual = Array.from(heapPermutations([]));
       t.assert.deepEqual(actual, [[]]);
     });
 
@@ -102,7 +101,7 @@ describe("lib > iter", () => {
         [2, 3, 1],
       ].toSorted();
 
-      const actual = Array.from(permute(input));
+      const actual = Array.from(heapPermutations(input));
       const actualSorted = actual.toSorted();
 
       t.assert.deepEqual(actualSorted, expected);
@@ -119,7 +118,7 @@ describe("lib > iter", () => {
         [1, 3, 1],
       ].toSorted();
 
-      const actual = Array.from(permute(input));
+      const actual = Array.from(heapPermutations(input));
       const actualSorted = actual.toSorted();
 
       t.assert.deepEqual(actualSorted, expected);
@@ -469,14 +468,14 @@ describe("lib > iter", () => {
     });
   });
 
-  describe("numericProduct", () => {
+  describe("prod", () => {
     test("empty returns 1", (t) => {
-      const actual = numericProduct([]);
+      const actual = prod([]);
       t.assert.equal(actual, 1);
     });
 
     test("returns the product of the numbers", (t) => {
-      const actual = numericProduct([1, 2, 3, 4, 5, -6]);
+      const actual = prod([1, 2, 3, 4, 5, -6]);
       t.assert.equal(actual, -720);
     });
   });
@@ -577,7 +576,7 @@ describe("lib > iter", () => {
     }
   });
 
-  test("isMonotonic", (t) => {
+  test("isStrictlyMonotonic", (t) => {
     const cases = [
       [[1, 2, 3, 4, 5], true],
       [[5, 4, 3, 2, 1], true],
@@ -590,8 +589,8 @@ describe("lib > iter", () => {
     ] as const;
 
     for (const [ns, expected] of cases) {
-      const actual = isMonotonic(ns);
-      t.assert.equal(actual, expected, `isMonotonic(${ns}) => ${expected}`);
+      const actual = isStrictlyMonotonic(ns);
+      t.assert.equal(actual, expected, `isStrictlyMonotonic(${ns}) => ${expected}`);
     }
   });
 
@@ -641,17 +640,17 @@ describe("lib > iter", () => {
     });
   });
 
-  describe("combine", (t) => {
-    it("should combine two iterables", (t) => {
+  describe("chain with mixed types", () => {
+    it("should chain two iterables", (t) => {
       const a = [1, 2, 3];
       const b = ["a", "b", "c"];
-      const actual = Array.from(combine(a, b));
+      const actual = Array.from(chain(a, b));
 
       const expected = [1, 2, 3, "a", "b", "c"];
       t.assert.deepEqual(actual, expected);
     });
 
-    it("should combine multiple iterables", (t) => {
+    it("should chain multiple iterables", (t) => {
       const a = [1];
       const b = ["a", "b"];
       const c = [true, false, true];
@@ -659,7 +658,7 @@ describe("lib > iter", () => {
 
       const expected = [1, "a", "b", true, false, true, 1n, 2n, 3n, 4n];
 
-      t.assert.deepEqual(Array.from(combine(a, b, c, d)), expected);
+      t.assert.deepEqual(Array.from(chain(a, b, c, d)), expected);
     });
   });
 
@@ -698,11 +697,11 @@ describe("lib > iter", () => {
   });
 
   describe("monotonicity with one-shot iterables", () => {
-    test("isMonotonic", (t) => {
-      t.assert.equal(isMonotonic(gen(1, 2, 3)), true);
-      t.assert.equal(isMonotonic(gen(3, 2, 1)), true);
-      t.assert.equal(isMonotonic(gen(1, 3, 2)), false);
-      t.assert.equal(isMonotonic(gen(3, 1, 2)), false);
+    test("isStrictlyMonotonic", (t) => {
+      t.assert.equal(isStrictlyMonotonic(gen(1, 2, 3)), true);
+      t.assert.equal(isStrictlyMonotonic(gen(3, 2, 1)), true);
+      t.assert.equal(isStrictlyMonotonic(gen(1, 3, 2)), false);
+      t.assert.equal(isStrictlyMonotonic(gen(3, 1, 2)), false);
     });
   });
 

@@ -4,6 +4,9 @@ export function mod(a: number, b: number): number {
   return ((a % b) + b) % b;
 }
 
+/**
+ * Greatest common divisor. Always non-negative; gcd(0, 0) is 0.
+ */
 export function gcd(a: number, b: number) {
   // iterative was waaaay faster than recursive
   let tmp;
@@ -13,7 +16,7 @@ export function gcd(a: number, b: number) {
     a = tmp;
   }
 
-  return a;
+  return Math.abs(a);
 }
 
 export function lcm(a: number, b: number) {

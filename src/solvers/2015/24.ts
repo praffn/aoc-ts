@@ -1,4 +1,4 @@
-import { combinations, min, numericProduct, range, sum } from "../../lib/iter.ts";
+import { combinations, min, prod, range, sum } from "../../lib/iter.ts";
 import { createSolver } from "../../solution.ts";
 
 function findLowestQuantumEntanglement(
@@ -12,7 +12,7 @@ function findLowestQuantumEntanglement(
     const quantumEntanglement = min(
       combinations(weights, i)
         .filter((bag) => sum(bag) === targetBagWeight)
-        .map((bag) => numericProduct(bag))
+        .map((bag) => prod(bag))
     );
 
     if (quantumEntanglement) {

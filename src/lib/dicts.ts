@@ -1,28 +1,32 @@
-export function getOr<K, V>(map: Map<K, V>, key: K, defaultValue: V): V {
-  if (map.has(key)) {
-    return map.get(key)!;
+/**
+ * Returns the value for `key`. If the key is missing, inserts `defaultValue`
+ * first and returns it.
+ */
+export function getOrInsert<K, V>(map: Map<K, V>, key: K, defaultValue: V): V {
+  const value = map.get(key);
+  if (value !== undefined || map.has(key)) {
+    return value as V;
   }
 
   map.set(key, defaultValue);
   return defaultValue;
 }
 
-export function getOrRun<K, V>(map: Map<K, V>, key: K, fn: () => V): V {
-  if (map.has(key)) {
-    return map.get(key)!;
+/**
+ * Returns the value for `key`. If the key is missing, inserts the result of
+ * `create()` first and returns it. `create` is only called when needed.
+ */
+export function getOrInsertWith<K, V>(
+  map: Map<K, V>,
+  key: K,
+  create: () => V
+): V {
+  const value = map.get(key);
+  if (value !== undefined || map.has(key)) {
+    return value as V;
   }
 
-  const value = fn();
-  map.set(key, value);
-  return value;
-}
-
-export function getOrSet<K, V>(map: Map<K, V>, key: K, value: () => V): V {
-  if (map.has(key)) {
-    return map.get(key)!;
-  }
-
-  const newValue = value();
+  const newValue = create();
   map.set(key, newValue);
   return newValue;
 }

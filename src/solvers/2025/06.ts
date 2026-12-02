@@ -1,4 +1,4 @@
-import { maxBy, numericProduct, slidingWindow, sum, zip } from "../../lib/iter.ts";
+import { maxBy, prod, slidingWindow, sum, zip } from "../../lib/iter.ts";
 import { createSolverWithLineArray } from "../../solution.ts";
 
 interface Problem {
@@ -44,7 +44,7 @@ function solveFirst(problems: Array<Problem>): number {
     if (problem.op === "+") {
       result += sum(numbers);
     } else {
-      result += numericProduct(numbers);
+      result += prod(numbers);
     }
   }
 
@@ -71,7 +71,7 @@ function solveSecond(problems: Array<Problem>): number {
     if (problem.op === "+") {
       result += sum(cephalopodNumbers);
     } else {
-      result += numericProduct(cephalopodNumbers);
+      result += prod(cephalopodNumbers);
     }
   }
 

@@ -1,4 +1,4 @@
-import { numericProduct, zip } from "../../lib/iter.ts";
+import { prod, zip } from "../../lib/iter.ts";
 import { createSolverWithLineArray } from "../../solution.ts";
 
 type Entry = {
@@ -77,7 +77,7 @@ export default createSolverWithLineArray(async (input) => {
   const [entries, superEntry] = parse(input);
 
   return {
-    first: numericProduct(entries.map(countWaysToWin)),
+    first: prod(entries.map(countWaysToWin)),
     second: countWaysToWin(superEntry),
   };
 });

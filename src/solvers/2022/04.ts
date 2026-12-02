@@ -1,9 +1,9 @@
 import { count } from "../../lib/iter.ts";
-import { Range } from "../../lib/range.ts";
+import { Interval } from "../../lib/interval.ts";
 import { createSolverWithLineArray } from "../../solution.ts";
 
-function parse(input: Array<string>): Array<[Range, Range]> {
-  const ranges: Array<[Range, Range]> = [];
+function parse(input: Array<string>): Array<[Interval, Interval]> {
+  const ranges: Array<[Interval, Interval]> = [];
 
   for (const line of input) {
     const [a, b] = line.split(",");
@@ -11,8 +11,8 @@ function parse(input: Array<string>): Array<[Range, Range]> {
     const [bStart, bEnd] = b.split("-");
 
     ranges.push([
-      Range.inclusive(+aStart, +aEnd),
-      Range.inclusive(+bStart, +bEnd),
+      Interval.inclusive(+aStart, +aEnd),
+      Interval.inclusive(+bStart, +bEnd),
     ]);
   }
 

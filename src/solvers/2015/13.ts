@@ -1,4 +1,4 @@
-import { permute } from "../../lib/iter.ts";
+import { heapPermutations } from "../../lib/iter.ts";
 import { createSolver } from "../../solution.ts";
 
 function parseLine(line: string): {
@@ -25,7 +25,7 @@ function computeMaxHappiness(
 ) {
   let maxHappiness = -Infinity;
 
-  const arrangements = permute(people);
+  const arrangements = heapPermutations(people);
   for (const arrangement of arrangements) {
     let totalHappiness = 0;
 

@@ -1,4 +1,4 @@
-import { getOrSet } from "../../lib/dicts.ts";
+import { getOrInsertWith } from "../../lib/dicts.ts";
 import { count, range } from "../../lib/iter.ts";
 import { createSolverWithLineArray } from "../../solution.ts";
 
@@ -38,8 +38,8 @@ export default createSolverWithLineArray(async (input) => {
         const otherClaims = fabric.get(key) ?? new Set();
 
         for (const otherClaim of otherClaims) {
-          getOrSet(overlaps, claim.id, () => new Set()).add(otherClaim);
-          getOrSet(overlaps, otherClaim, () => new Set()).add(claim.id);
+          getOrInsertWith(overlaps, claim.id, () => new Set()).add(otherClaim);
+          getOrInsertWith(overlaps, otherClaim, () => new Set()).add(claim.id);
         }
 
         fabric.set(key, otherClaims.add(claim.id));

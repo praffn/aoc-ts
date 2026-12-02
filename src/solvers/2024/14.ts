@@ -1,4 +1,4 @@
-import { numericProduct } from "../../lib/iter.ts";
+import { prod } from "../../lib/iter.ts";
 import { makeVec2, type Vec2 } from "../../lib/linalg/vec2.ts";
 import { mod } from "../../lib/math/math.ts";
 import { createSolver } from "../../solution.ts";
@@ -101,7 +101,7 @@ export default createSolver(async (input) => {
   }
 
   return {
-    first: numericProduct(quadrants),
+    first: prod(quadrants),
     second: stepCount,
   };
 });

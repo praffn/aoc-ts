@@ -1,4 +1,4 @@
-import { numericProduct, range } from "../../lib/iter.ts";
+import { prod, range } from "../../lib/iter.ts";
 import { createSolverWithString } from "../../solution.ts";
 
 //#region Types & Parsing
@@ -73,7 +73,7 @@ function monkeyBusiness(
   }));
 
   // we can safely reduce the worry level by the product of all monkey test mods
-  const totalMod = numericProduct(monkeys.map((m) => m.test.mod));
+  const totalMod = prod(monkeys.map((m) => m.test.mod));
 
   // Lets go through each monkey and each item (FIFO) and pass it to the next
   // monkey based on the test.

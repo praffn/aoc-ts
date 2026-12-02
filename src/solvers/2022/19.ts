@@ -1,5 +1,5 @@
 import { Queue } from "../../lib/collections/queue.ts";
-import { numericProduct, sum } from "../../lib/iter.ts";
+import { prod, sum } from "../../lib/iter.ts";
 import { createSolverWithLineArray } from "../../solution.ts";
 
 // Thanks to NickyMeuleman for the inspiration
@@ -156,7 +156,7 @@ export default createSolverWithLineArray(async (input) => {
   const blueprints = input.map(parseBlueprint);
 
   const first = sum(blueprints.map((b, i) => getMaxGeodes(b, 24) * (i + 1)));
-  const second = numericProduct(
+  const second = prod(
     blueprints.slice(0, 3).map((b) => getMaxGeodes(b, 32))
   );
 

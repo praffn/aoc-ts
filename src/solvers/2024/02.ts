@@ -1,4 +1,4 @@
-import { isMonotonic } from "../../lib/iter.ts";
+import { isStrictlyMonotonic } from "../../lib/iter.ts";
 import { createSolver } from "../../solution.ts";
 
 function interdifference(ns: Array<number>): Array<number> {
@@ -16,7 +16,7 @@ const isWithinRange = (min: number, max: number) => (n: number) => {
 
 const isWithin1And3 = isWithinRange(1, 3);
 function isSafe(ns: Array<number>): boolean {
-  return isMonotonic(ns) && interdifference(ns).every(isWithin1And3);
+  return isStrictlyMonotonic(ns) && interdifference(ns).every(isWithin1And3);
 }
 
 export default createSolver(async (input) => {

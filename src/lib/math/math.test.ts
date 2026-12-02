@@ -34,6 +34,10 @@ describe("lib/math/math", () => {
         [1, 0, 1],
         [7, 3, 1],
         [13, 7, 1],
+        [-48, 18, 6],
+        [48, -18, 6],
+        [-48, -18, 6],
+        [-5, 0, 5],
       ] as const;
 
       for (const [a, b, expected] of tests) {

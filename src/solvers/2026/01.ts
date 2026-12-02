@@ -1,5 +1,5 @@
 import { PriorityQueue } from "../../lib/collections/priority-queue.ts";
-import { counter, numericProduct } from "../../lib/iter.ts";
+import { counter, prod } from "../../lib/iter.ts";
 import { createSolverWithNumberArray } from "../../solution.ts";
 
 export default createSolverWithNumberArray(async (input) => {
@@ -23,7 +23,7 @@ export default createSolverWithNumberArray(async (input) => {
   const b = [...bottom.drain()].reverse();
 
   return {
-    first: numericProduct(t),
-    second: numericProduct(b),
+    first: prod(t),
+    second: prod(b),
   };
 });

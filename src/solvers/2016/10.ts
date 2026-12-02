@@ -1,4 +1,4 @@
-import { getOrRun } from "../../lib/dicts.ts";
+import { getOrInsertWith } from "../../lib/dicts.ts";
 import { createSolver } from "../../solution.ts";
 
 interface Receiver {
@@ -39,9 +39,9 @@ export default createSolver(async (input) => {
   const bots = new Map<number, Bot>();
   const outputs = new Map<number, Output>();
 
-  const botGetter = (key: number) => getOrRun(bots, key, () => new Bot());
+  const botGetter = (key: number) => getOrInsertWith(bots, key, () => new Bot());
   const outputGetter = (key: number) =>
-    getOrRun(outputs, key, () => new Output());
+    getOrInsertWith(outputs, key, () => new Output());
 
   for await (const line of input) {
     const parts = line.split(" ");

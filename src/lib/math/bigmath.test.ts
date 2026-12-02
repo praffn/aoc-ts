@@ -34,6 +34,10 @@ describe("lib/math/bigmath", () => {
         [1n, 0n, 1n],
         [7n, 3n, 1n],
         [13n, 7n, 1n],
+        [-48n, 18n, 6n],
+        [48n, -18n, 6n],
+        [-48n, -18n, 6n],
+        [-5n, 0n, 5n],
       ] as const;
 
       for (const [a, b, expected] of tests) {
