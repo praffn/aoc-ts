@@ -168,6 +168,12 @@ export class UndirectedGraph<V> {
     yield* neighbors.keys().map((k) => this.#vertexMap.get(k)!);
   }
 
+  neighborCount(vertex: V) {
+    const key = this.key(vertex);
+    const neighbors = this.#adjacencyList.get(key);
+    return neighbors?.size ?? 0;
+  }
+
   depthFirstSearch(start: V, visit: (vertex: V) => void) {
     const stack: V[] = [start];
     const visited = new Set<V | string>();
